@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-07-03T13:50:16.111Z",
+  "source_workbook": "workbook/de grote zwangerschap to do lijst.xlsx",
+  "items": [
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 22,
+      "id": "resource-lijst-tips-22-6-1",
+      "label": "flesvoedingswijzer (Vlaamse Overheid)",
+      "url": "https://www.vlaanderen.be/publicaties/flesvoedingswijzer",
+      "domain": "vlaanderen.be",
+      "category": null,
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 25,
+      "id": "resource-lijst-tips-25-5-1",
+      "label": "geborenin.gent",
+      "url": "https://geborenin.gent",
+      "domain": "geborenin.gent",
+      "category": null,
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 27,
+      "id": "resource-lijst-tips-27-5-1",
+      "label": "vroedvrouwendebron.be",
+      "url": "https://www.vroedvrouwendebron.be",
+      "domain": "vroedvrouwendebron.be",
+      "category": null,
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 100,
+      "id": "resource-lijst-tips-100-8-1",
+      "label": "de roze doos",
+      "url": "https://www.derozedoos.be/nl/de-roze-doos-0",
+      "domain": "derozedoos.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 101,
+      "id": "resource-lijst-tips-101-8-1",
+      "label": "kruidvat",
+      "url": "https://www.kruidvat.be/nl/babykadobox",
+      "domain": "kruidvat.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 102,
+      "id": "resource-lijst-tips-102-8-1",
+      "label": "colruyt",
+      "url": "https://www.colruyt.be/nl/over-colruyt/klantenvoordelen/baby-aan-boord/over-baby-aan-boord",
+      "domain": "colruyt.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 103,
+      "id": "resource-lijst-tips-103-8-1",
+      "label": "baby boom",
+      "url": "https://www.babyboom.be/nl/bags",
+      "domain": "babyboom.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 104,
+      "id": "resource-lijst-tips-104-8-1",
+      "label": "baby dump",
+      "url": "https://www.baby-dump.nl/gratis-cadeaupakket/aanvragen/?gad_source=1&gclid=Cj0KCQiA1rSsBhDHARIsANB4EJZPdWErSELOdDoNUReURvKF9QPFxNGbT0bq3vXLzZQsT0Nl9xj4_nAaApTsEALw_wcB",
+      "domain": "baby-dump.nl",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 105,
+      "id": "resource-lijst-tips-105-8-1",
+      "label": "zeeman",
+      "url": "https://www.zeeman.com/nl/gratis-romper",
+      "domain": "zeeman.com",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 106,
+      "id": "resource-lijst-tips-106-8-1",
+      "label": "cm",
+      "url": "https://www.cm.be/nl/diensten-en-voordelen/geboortevoordelen-en-babygeschenk",
+      "domain": "cm.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 107,
+      "id": "resource-lijst-tips-107-8-1",
+      "label": "greenkit",
+      "url": "https://www.greenkit.be/voor-ouders",
+      "domain": "greenkit.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 108,
+      "id": "resource-lijst-tips-108-8-1",
+      "label": "multipharma",
+      "url": "https://www.multipharma.be/nl/programma-jonge-ouders/coaching-bambino.html",
+      "domain": "multipharma.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 109,
+      "id": "resource-lijst-tips-109-8-1",
+      "label": "boekstart",
+      "url": "https://www.boekstart.be/een-cadeautje-voor-jou",
+      "domain": "boekstart.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 110,
+      "id": "resource-lijst-tips-110-8-1",
+      "label": "de blije doos",
+      "url": "https://deblijedoos.nl/",
+      "domain": "deblijedoos.nl",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 111,
+      "id": "resource-lijst-tips-111-8-1",
+      "label": "bakkerij aernaoudt",
+      "url": "https://bakkerijaernoudt.be/geboorte",
+      "domain": "bakkerijaernoudt.be",
+      "category": "gratis pakketten ed",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 113,
+      "id": "resource-lijst-tips-113-8-1",
+      "label": "albert heijn (gratis bezorging 1 maand)",
+      "url": "https://www.ah.nl/bezorgbundel",
+      "domain": "ah.nl",
+      "category": "gratis levering",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 115,
+      "id": "resource-lijst-tips-115-8-1",
+      "label": "luiers",
+      "url": "https://www.luieraanbiedingen.net/babydoekjes/?country=be",
+      "domain": "luieraanbiedingen.net",
+      "category": "aanbiedingen",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 116,
+      "id": "resource-lijst-tips-116-8-1",
+      "label": "varia",
+      "url": "https://www.bol.com/be/nl/l/babyspullen-aanbiedingen/11271/58334/",
+      "domain": "bol.com",
+      "category": "aanbiedingen",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "TIMELINE",
+      "source_row": 60,
+      "id": "resource-timeline-60-12-1",
+      "label": "moederschapsrust aanvragen",
+      "url": "https://www.cm.be/nl/diensten-en-voordelen/moederschapsrust#formulieren",
+      "domain": "cm.be",
+      "category": "administratie",
+      "verified_at": null
+    },
+    {
+      "source_sheet": "TIMELINE",
+      "source_row": 102,
+      "id": "resource-timeline-102-12-1",
+      "label": "geboorteattest --> doorsturen naar mutualiteit voor premie",
+      "url": "https://www.cm.be/nl/diensten-en-voordelen/geboortevoordelen-en-babygeschenk",
+      "domain": "cm.be",
+      "category": "administratie",
+      "verified_at": null
+    }
+  ],
+  "summary": {
+    "item_count": 20
+  }
+}

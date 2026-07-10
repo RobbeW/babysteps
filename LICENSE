@@ -1,0 +1,7 @@
+# babysteps - rechten
+
+Copyright (c) 2026 Robbe Wulgaert. Alle rechten voorbehouden.
+
+De originele appinhoud, HTML, CSS, JavaScript, TypeScript, afbeeldingen, PWA-bestanden en documentatie in deze repository mogen niet worden gekopieerd, aangepast, verspreid of commercieel gebruikt zonder voorafgaande schriftelijke toestemming van Robbe Wulgaert.
+
+De afhankelijkheden van derden worden via npm geïnstalleerd. Hun eigen licentievoorwaarden en copyrightmeldingen blijven van toepassing en staan in de betreffende bronbestanden en in `package-lock.json`.

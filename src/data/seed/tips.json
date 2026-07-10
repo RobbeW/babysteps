@@ -1,0 +1,3200 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-07-03T13:50:16.111Z",
+  "source_workbook": "workbook/de grote zwangerschap to do lijst.xlsx",
+  "groups": [
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 4,
+      "id": "tip-group-1-voor-de-zwangerschap",
+      "group_nr": 1,
+      "title": "VOOR DE ZWANGERSCHAP",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-1-5-man-best-geen-bad-nemen-tot-3-maanden-voor-aanvang-zwangerschap",
+        "tip-1-6-bezoek-tandarts-niet-evident-tijdens-zwangerschap"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 8,
+      "id": "tip-group-2-kinderdagverblijf-zoeken",
+      "group_nr": 2,
+      "title": "KINDERDAGVERBLIJF ZOEKEN",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-2-9-rondvragen-bij-mensen-die-in-de-buurt-wonen-en-net-een-baby-hebben-gekre",
+        "tip-2-10-in-gent-via-aanmeldsysteem-opgelet-50-kans-dat-je-hiermee-plek-toegeweze",
+        "tip-2-11-best-5-5e-of-4-5-aanvragen-om-meer-kans-te-hebben"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 13,
+      "id": "tip-group-3-interessante-boeken-apps",
+      "group_nr": 3,
+      "title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-3-14-zwangerschap",
+        "tip-3-15-what-to-expect",
+        "tip-3-16-kinder",
+        "tip-3-17-daddy-up",
+        "tip-3-18-het-zwangerschapshandboek",
+        "tip-3-19-aanpakken-voor-aanstaande-vaders",
+        "tip-3-20-je-eerste-100-vaderdagen",
+        "tip-3-21-het-baby-slaapboek",
+        "tip-3-22-flesvoedingswijzer-vlaamse-overheid"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 24,
+      "id": "tip-group-4-kraamhulp-vroedvrouw",
+      "group_nr": 4,
+      "title": "KRAAMHULP -> VROEDVROUW",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-4-25-https-geborenin-gent",
+        "tip-4-26-geborgen-geboorte-0478021465-heel-dichtbij",
+        "tip-4-27-https-www-vroedvrouwendebron-be",
+        "tip-4-28-nathalie-baeyens-vroedvrouw"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 30,
+      "id": "tip-group-5-interessante-prenatale-infosessies",
+      "group_nr": 5,
+      "title": "INTERESSANTE PRENATALE INFOSESSIES",
+      "app_module": "general_tips",
+      "item_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 33,
+      "id": "tip-group-6-bevallingstas",
+      "group_nr": 6,
+      "title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "item_ids": [
+        "tip-6-34-id-kaart",
+        "tip-6-35-bloedgroepkaart",
+        "tip-6-36-zwangerschapsboekje-kind-en-gezin-one",
+        "tip-6-37-medische-kaart-allergieen-vaccins-antirh-lichamen-etc",
+        "tip-6-38-checklist-van-wat-je-nodig-hebt",
+        "tip-6-39-eventuele-relevante-info-mbt-verloop-zwangerschap",
+        "tip-6-40-geboorteplan-2-exemplaren",
+        "tip-6-41-erkenning-vader",
+        "tip-6-42-documenten-ziekteverzekering-hospitalisatiekaart",
+        "tip-6-43-kleingeld",
+        "tip-6-44-slaapkleed-of-los-t-shirt-extra-geen-bh",
+        "tip-6-45-warme-sokken",
+        "tip-6-46-pantoffels",
+        "tip-6-47-washandjes-en-handdoek",
+        "tip-6-48-linnen-zak-vuile-was",
+        "tip-6-49-slaapkleedjes-of-pyjama-s-voor-op-de-kamer",
+        "tip-6-50-kamerjas",
+        "tip-6-51-ondergoed-je-kunt-hier-best-kiezen-voor-zaken-die-comfortabel-zitten-vol",
+        "tip-6-52-pantoffels",
+        "tip-6-53-maandverbanden-deze-worden-meestal-wel-door-het-ziekenhuis-voorzien",
+        "tip-6-54-borstvoedingsbh-en-borstcompressen-deze-voorzie-je-wanneer-je-borstvoedi",
+        "tip-6-55-toilettas-tandenborstel-tandpasta-kam-borstel-douchegel-zeep-lippenbalse",
+        "tip-6-56-washandjes-en-handdoeken-voldoende",
+        "tip-6-57-smartphone-oplader-koptelefoon-of-oortjes",
+        "tip-6-58-iets-om-je-bezig-te-houden-boek-tijdschrift-ipad",
+        "tip-6-59-kleding-comfortabel-gemakkelijk-ifv-borstvoeding",
+        "tip-6-60-enkele-paren-warme-sokken",
+        "tip-6-61-doosje-met-haarelastiekjes-en-speldjes",
+        "tip-6-62-pak-koekjes",
+        "tip-6-63-pakje-druivensuiker-energie-milkshake",
+        "tip-6-64-fles-water",
+        "tip-6-65-dekentjes",
+        "tip-6-66-kersenpitkussen-of-warmwaterkruik",
+        "tip-6-67-borstvoedgingskussen",
+        "tip-6-68-bodyhemdjes-2",
+        "tip-6-69-handdoekje-1",
+        "tip-6-70-kruippakjes-of-pyjama-1",
+        "tip-6-71-mutsje-1",
+        "tip-6-72-sokjes-1",
+        "tip-6-73-anti-krabwantjes-1",
+        "tip-6-74-dekentje-1",
+        "tip-6-75-slabbetje-1",
+        "tip-6-76-tetradoek-1",
+        "tip-6-77-tutje",
+        "tip-6-78-bodyhemdjes-5",
+        "tip-6-79-handdoekje-3",
+        "tip-6-80-kruippakjes-of-pyjama-6",
+        "tip-6-81-mutsje-1",
+        "tip-6-82-sokjes-3",
+        "tip-6-83-tetradoek-2",
+        "tip-6-84-dekentje-2",
+        "tip-6-85-wantjes",
+        "tip-6-86-jasje",
+        "tip-6-87-maxi-cosi-of-draagbaar-autostoeltje",
+        "tip-6-88-slabbetjes-2",
+        "tip-6-89-tutje",
+        "tip-6-90-toilettasje-reinigingsmelk-zachte-zeep-badthermometer-haarborstel-watjes",
+        "tip-6-91-lege-zakken-tassen-voor-cadeau-s-en-ziekenhuisspullen",
+        "tip-6-92-boek",
+        "tip-6-93-extra-set-kleren",
+        "tip-6-94-pak-koekjes",
+        "tip-6-95-toiletzak",
+        "tip-6-96-handdoek"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 99,
+      "id": "tip-group-7-gratis-baby-spullen-kortingen",
+      "group_nr": 7,
+      "title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "item_ids": [
+        "tip-7-100-de-roze-doos",
+        "tip-7-101-kruidvat",
+        "tip-7-102-colruyt",
+        "tip-7-103-baby-boom",
+        "tip-7-104-baby-dump",
+        "tip-7-105-zeeman",
+        "tip-7-106-cm",
+        "tip-7-107-greenkit",
+        "tip-7-108-multipharma",
+        "tip-7-109-boekstart",
+        "tip-7-110-de-blije-doos",
+        "tip-7-111-bakkerij-aernaoudt",
+        "tip-7-113-albert-heijn-gratis-bezorging-1-maand",
+        "tip-7-115-luiers",
+        "tip-7-116-varia",
+        "tip-7-118-kortingen",
+        "tip-7-119-ava",
+        "tip-7-120-c-a",
+        "tip-7-121-dream-baby",
+        "tip-7-122-hello-fresh",
+        "tip-7-123-kiabi",
+        "tip-7-124-tadaaz"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 132,
+      "id": "tip-group-8-verzorgingstas",
+      "group_nr": 8,
+      "title": "verzorgingstas",
+      "app_module": "care_bag",
+      "item_ids": [
+        "tip-8-133-luiers",
+        "tip-8-134-verschoonmatje-of-handdoek",
+        "tip-8-135-papieren-zakdoeken",
+        "tip-8-136-vochtige-doekjes",
+        "tip-8-137-vakje-voor-vuile-luiers-of-kledij",
+        "tip-8-138-slabbetje",
+        "tip-8-139-reverse-kleding",
+        "tip-8-140-tutje",
+        "tip-8-141-reserve-tutje",
+        "tip-8-142-fysiologisch-water-kompressen-pleisters-ontsmettingsmiddel",
+        "tip-8-143-knuffel",
+        "tip-8-145-melkpoeder",
+        "tip-8-146-water-voor-voorbereiding",
+        "tip-8-147-fles-met-speen-reservefles",
+        "tip-8-148-borstcompressen",
+        "tip-8-149-dekentje"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 152,
+      "id": "tip-group-9-geboorteplan",
+      "group_nr": 9,
+      "title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "item_ids": [
+        "tip-9-153-waar-bevallen",
+        "tip-9-154-hoe-wil-je-de-weeen-opvangen",
+        "tip-9-155-inleiden-of-niet",
+        "tip-9-156-bijzondere-omstandigheden",
+        "tip-9-158-sta-je-open-voor-de-aanwezigheid-van-personen-in-opleiding",
+        "tip-9-159-type-bevalling-bed-bad-kruk-hurkend",
+        "tip-9-160-wat-is-toegestaan-om-comfort-te-verhogen",
+        "tip-9-161-pijnstillers-toegelaten",
+        "tip-9-162-placenta-nageboorte-zien-en-of-meenemen",
+        "tip-9-163-wie-haalt-baby-eruit",
+        "tip-9-164-wie-mag-baby-eerst-vasthouden",
+        "tip-9-165-wie-knipt-navelstreng-door",
+        "tip-9-166-wat-als-er-iets-misloopt",
+        "tip-9-167-bijzondere-omstandigheden",
+        "tip-9-168-wie-neemt-beslissingen-als-ouders-niet-meer-in-staat-zijn",
+        "tip-9-170-wie-komt-wanneer-op-bezoek",
+        "tip-9-171-wie-moet-wat-meenemen",
+        "tip-9-172-wat-wel-niet-doen",
+        "tip-9-173-borstvoeding",
+        "tip-9-174-bijzondere-omstandigheden"
+      ]
+    },
+    {
+      "source_sheet": "APP CONTENT",
+      "source_row": 1,
+      "id": "tip-group-10-tijdens-de-zwangerschap",
+      "group_nr": 10,
+      "title": "TIJDENS DE ZWANGERSCHAP",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-10-misselijkheid"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 5,
+      "id": "tip-1-5-man-best-geen-bad-nemen-tot-3-maanden-voor-aanvang-zwangerschap",
+      "group_nr": 1,
+      "group_title": "VOOR DE ZWANGERSCHAP",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "man: best geen bad nemen tot 3 maanden voor aanvang zwangerschap",
+      "body": null,
+      "original_text": "man: best geen bad nemen tot 3 maanden voor aanvang zwangerschap",
+      "cleaned_text": "man: best geen bad nemen tot 3 maanden voor aanvang zwangerschap",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 6,
+      "id": "tip-1-6-bezoek-tandarts-niet-evident-tijdens-zwangerschap",
+      "group_nr": 1,
+      "group_title": "VOOR DE ZWANGERSCHAP",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "bezoek tandarts (niet evident tijdens zwangerschap)",
+      "body": null,
+      "original_text": "bezoek tandarts (niet evident tijdens zwangerschap)",
+      "cleaned_text": "bezoek tandarts (niet evident tijdens zwangerschap)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 9,
+      "id": "tip-2-9-rondvragen-bij-mensen-die-in-de-buurt-wonen-en-net-een-baby-hebben-gekre",
+      "group_nr": 2,
+      "group_title": "KINDERDAGVERBLIJF ZOEKEN",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "rondvragen bij mensen die in de buurt wonen en net een baby hebben gekregen",
+      "body": null,
+      "original_text": "rondvragen bij mensen die in de buurt wonen en net een baby hebben gekregen",
+      "cleaned_text": "rondvragen bij mensen die in de buurt wonen en net een baby hebben gekregen",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 10,
+      "id": "tip-2-10-in-gent-via-aanmeldsysteem-opgelet-50-kans-dat-je-hiermee-plek-toegeweze",
+      "group_nr": 2,
+      "group_title": "KINDERDAGVERBLIJF ZOEKEN",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "in gent: via aanmeldsysteem --> opgelet: 50% kans dat je hiermee plek toegewezen krijgt, dus best alternatief zoeken in private kinderopvang als back-up",
+      "body": null,
+      "original_text": "in gent: via aanmeldsysteem --> opgelet: 50% kans dat je hiermee plek toegewezen krijgt, dus best alternatief zoeken in private kinderopvang als back-up",
+      "cleaned_text": "in gent: via aanmeldsysteem --> opgelet: 50% kans dat je hiermee plek toegewezen krijgt, dus best alternatief zoeken in private kinderopvang als back-up",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 11,
+      "id": "tip-2-11-best-5-5e-of-4-5-aanvragen-om-meer-kans-te-hebben",
+      "group_nr": 2,
+      "group_title": "KINDERDAGVERBLIJF ZOEKEN",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "best 5/5e of 4/5 aanvragen om meer kans te hebben",
+      "body": null,
+      "original_text": "best 5/5e of 4/5 aanvragen om meer kans te hebben",
+      "cleaned_text": "best 5/5e of 4/5 aanvragen om meer kans te hebben",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 14,
+      "id": "tip-3-14-zwangerschap",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "zwangerschap +",
+      "body": "opvolging zwangerschap",
+      "original_text": "zwangerschap + | app | opvolging zwangerschap",
+      "cleaned_text": "zwangerschap + | app | opvolging zwangerschap",
+      "resource_type": "app",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 15,
+      "id": "tip-3-15-what-to-expect",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "what to expect",
+      "body": "opvolging zwangerschap",
+      "original_text": "what to expect | app | opvolging zwangerschap",
+      "cleaned_text": "what to expect | app | opvolging zwangerschap",
+      "resource_type": "app",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 16,
+      "id": "tip-3-16-kinder",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "kinder",
+      "body": "naam kiezen",
+      "original_text": "kinder | app | naam kiezen",
+      "cleaned_text": "kinder | app | naam kiezen",
+      "resource_type": "app",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 17,
+      "id": "tip-3-17-daddy-up",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "daddy up",
+      "body": "opvolging zwangerschap (voor de papa)",
+      "original_text": "daddy up | app | opvolging zwangerschap (voor de papa)",
+      "cleaned_text": "daddy up | app | opvolging zwangerschap (voor de papa)",
+      "resource_type": "app",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 18,
+      "id": "tip-3-18-het-zwangerschapshandboek",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "hét zwangerschapshandboek",
+      "body": null,
+      "original_text": "hét zwangerschapshandboek | boek",
+      "cleaned_text": "hét zwangerschapshandboek | boek",
+      "resource_type": "boek",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 19,
+      "id": "tip-3-19-aanpakken-voor-aanstaande-vaders",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "aanpakken voor aanstaande vaders",
+      "body": null,
+      "original_text": "aanpakken voor aanstaande vaders | boek",
+      "cleaned_text": "aanpakken voor aanstaande vaders | boek",
+      "resource_type": "boek",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 20,
+      "id": "tip-3-20-je-eerste-100-vaderdagen",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "je eerste 100 vaderdagen",
+      "body": null,
+      "original_text": "je eerste 100 vaderdagen | boek",
+      "cleaned_text": "je eerste 100 vaderdagen | boek",
+      "resource_type": "boek",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 21,
+      "id": "tip-3-21-het-baby-slaapboek",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "het baby slaapboek",
+      "body": null,
+      "original_text": "het baby slaapboek | boek",
+      "cleaned_text": "het baby slaapboek | boek",
+      "resource_type": "boek",
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 22,
+      "id": "tip-3-22-flesvoedingswijzer-vlaamse-overheid",
+      "group_nr": 3,
+      "group_title": "INTERESSANTE BOEKEN, APPS",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "flesvoedingswijzer (Vlaamse Overheid)",
+      "body": null,
+      "original_text": "flesvoedingswijzer (Vlaamse Overheid) | https://www.vlaanderen.be/publicaties/flesvoedingswijzer",
+      "cleaned_text": "flesvoedingswijzer (Vlaamse Overheid) | https://www.vlaanderen.be/publicaties/flesvoedingswijzer",
+      "resource_type": "link",
+      "url": "https://www.vlaanderen.be/publicaties/flesvoedingswijzer",
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-22-6-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 25,
+      "id": "tip-4-25-https-geborenin-gent",
+      "group_nr": 4,
+      "group_title": "KRAAMHULP -> VROEDVROUW",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "https://geborenin.gent",
+      "body": null,
+      "original_text": "https://geborenin.gent",
+      "cleaned_text": "https://geborenin.gent",
+      "resource_type": "link",
+      "url": "https://geborenin.gent",
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-25-5-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 26,
+      "id": "tip-4-26-geborgen-geboorte-0478021465-heel-dichtbij",
+      "group_nr": 4,
+      "group_title": "KRAAMHULP -> VROEDVROUW",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "Geborgen geboorte 0478021465 (heel dichtbij)",
+      "body": null,
+      "original_text": "Geborgen geboorte 0478021465 (heel dichtbij)",
+      "cleaned_text": "Geborgen geboorte 0478021465 (heel dichtbij)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 27,
+      "id": "tip-4-27-https-www-vroedvrouwendebron-be",
+      "group_nr": 4,
+      "group_title": "KRAAMHULP -> VROEDVROUW",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "https://www.vroedvrouwendebron.be",
+      "body": null,
+      "original_text": "https://www.vroedvrouwendebron.be",
+      "cleaned_text": "https://www.vroedvrouwendebron.be",
+      "resource_type": "link",
+      "url": "https://www.vroedvrouwendebron.be",
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-27-5-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 28,
+      "id": "tip-4-28-nathalie-baeyens-vroedvrouw",
+      "group_nr": 4,
+      "group_title": "KRAAMHULP -> VROEDVROUW",
+      "app_module": "general_tips",
+      "category": null,
+      "title": "Nathalie Baeyens vroedvrouw",
+      "body": null,
+      "original_text": "Nathalie Baeyens vroedvrouw",
+      "cleaned_text": "Nathalie Baeyens vroedvrouw",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "general-tips"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 34,
+      "id": "tip-6-34-id-kaart",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "ID-kaart",
+      "body": null,
+      "original_text": "documenten | ID-kaart",
+      "cleaned_text": "documenten | ID-kaart",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 35,
+      "id": "tip-6-35-bloedgroepkaart",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Bloedgroepkaart",
+      "body": null,
+      "original_text": "Bloedgroepkaart",
+      "cleaned_text": "Bloedgroepkaart",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 36,
+      "id": "tip-6-36-zwangerschapsboekje-kind-en-gezin-one",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Zwangerschapsboekje Kind en Gezin/ ONE",
+      "body": null,
+      "original_text": "Zwangerschapsboekje Kind en Gezin/ ONE",
+      "cleaned_text": "Zwangerschapsboekje Kind en Gezin/ ONE",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 37,
+      "id": "tip-6-37-medische-kaart-allergieen-vaccins-antirh-lichamen-etc",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Medische kaart (allergieën, vaccins, antiRH-lichamen, etc)",
+      "body": null,
+      "original_text": "Medische kaart (allergieën, vaccins, antiRH-lichamen, etc)",
+      "cleaned_text": "Medische kaart (allergieën, vaccins, antiRH-lichamen, etc)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 38,
+      "id": "tip-6-38-checklist-van-wat-je-nodig-hebt",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Checklist van wat je nodig hebt",
+      "body": null,
+      "original_text": "Checklist van wat je nodig hebt",
+      "cleaned_text": "Checklist van wat je nodig hebt",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 39,
+      "id": "tip-6-39-eventuele-relevante-info-mbt-verloop-zwangerschap",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Eventuele relevante info mbt verloop zwangerschap",
+      "body": null,
+      "original_text": "Eventuele relevante info mbt verloop zwangerschap",
+      "cleaned_text": "Eventuele relevante info mbt verloop zwangerschap",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 40,
+      "id": "tip-6-40-geboorteplan-2-exemplaren",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Geboorteplan (2 exemplaren)",
+      "body": null,
+      "original_text": "Geboorteplan (2 exemplaren)",
+      "cleaned_text": "Geboorteplan (2 exemplaren)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 41,
+      "id": "tip-6-41-erkenning-vader",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Erkenning vader",
+      "body": null,
+      "original_text": "Erkenning vader",
+      "cleaned_text": "Erkenning vader",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 42,
+      "id": "tip-6-42-documenten-ziekteverzekering-hospitalisatiekaart",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Documenten ziekteverzekering / hospitalisatiekaart",
+      "body": null,
+      "original_text": "Documenten ziekteverzekering / hospitalisatiekaart",
+      "cleaned_text": "Documenten ziekteverzekering / hospitalisatiekaart",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 43,
+      "id": "tip-6-43-kleingeld",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "documenten",
+      "title": "Kleingeld",
+      "body": null,
+      "original_text": "Kleingeld",
+      "cleaned_text": "Kleingeld",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "documenten"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 44,
+      "id": "tip-6-44-slaapkleed-of-los-t-shirt-extra-geen-bh",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (verloskamer)",
+      "title": "Slaapkleed of los T-shirt + extra (geen bh)",
+      "body": null,
+      "original_text": "voor de mama (verloskamer) | Slaapkleed of los T-shirt + extra (geen bh)",
+      "cleaned_text": "voor de mama (verloskamer) | Slaapkleed of los T-shirt + extra (geen bh)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 45,
+      "id": "tip-6-45-warme-sokken",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (verloskamer)",
+      "title": "Warme sokken",
+      "body": null,
+      "original_text": "Warme sokken",
+      "cleaned_text": "Warme sokken",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 46,
+      "id": "tip-6-46-pantoffels",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (verloskamer)",
+      "title": "Pantoffels",
+      "body": null,
+      "original_text": "Pantoffels",
+      "cleaned_text": "Pantoffels",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 47,
+      "id": "tip-6-47-washandjes-en-handdoek",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (verloskamer)",
+      "title": "Washandjes en handdoek",
+      "body": null,
+      "original_text": "Washandjes en handdoek",
+      "cleaned_text": "Washandjes en handdoek",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 48,
+      "id": "tip-6-48-linnen-zak-vuile-was",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Linnen zak vuile was",
+      "body": null,
+      "original_text": "voor de mama (kraamafdeling) | Linnen zak vuile was",
+      "cleaned_text": "voor de mama (kraamafdeling) | Linnen zak vuile was",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 49,
+      "id": "tip-6-49-slaapkleedjes-of-pyjama-s-voor-op-de-kamer",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Slaapkleedjes of pyjama’s voor op de kamer",
+      "body": null,
+      "original_text": "Slaapkleedjes of pyama’s voor op de kamer",
+      "cleaned_text": "Slaapkleedjes of pyjama’s voor op de kamer",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 50,
+      "id": "tip-6-50-kamerjas",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Kamerjas",
+      "body": null,
+      "original_text": "Kamerjas",
+      "cleaned_text": "Kamerjas",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 51,
+      "id": "tip-6-51-ondergoed-je-kunt-hier-best-kiezen-voor-zaken-die-comfortabel-zitten-vol",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Ondergoed: je kunt hier best kiezen voor zaken die comfortabel zitten (voldoende!)",
+      "body": null,
+      "original_text": "Ondergoed: je kunt hier best kiezen voor zaken die comfortabel zitten (voldoende!)",
+      "cleaned_text": "Ondergoed: je kunt hier best kiezen voor zaken die comfortabel zitten (voldoende!)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 52,
+      "id": "tip-6-52-pantoffels",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Pantoffels",
+      "body": null,
+      "original_text": "Pantoffels",
+      "cleaned_text": "Pantoffels",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 53,
+      "id": "tip-6-53-maandverbanden-deze-worden-meestal-wel-door-het-ziekenhuis-voorzien",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Maandverbanden: deze worden meestal wel door het ziekenhuis voorzien",
+      "body": null,
+      "original_text": "Maandverbanden: deze worden meestal wel door het ziekenhuis voorzien",
+      "cleaned_text": "Maandverbanden: deze worden meestal wel door het ziekenhuis voorzien",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 54,
+      "id": "tip-6-54-borstvoedingsbh-en-borstcompressen-deze-voorzie-je-wanneer-je-borstvoedi",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Borstvoedingsbh en borstcompressen: deze voorzie je wanneer je borstvoeding geeft",
+      "body": null,
+      "original_text": "Borstvoedingsbh en borstcompressen: deze voorzie je wanneer je borstvoeding geeft",
+      "cleaned_text": "Borstvoedingsbh en borstcompressen: deze voorzie je wanneer je borstvoeding geeft",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 55,
+      "id": "tip-6-55-toilettas-tandenborstel-tandpasta-kam-borstel-douchegel-zeep-lippenbalse",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Toilettas: tandenborstel, tandpasta, kam/borstel, douchegel/zeep, lippenbalsem, shampoo (geen deo/parfum)",
+      "body": null,
+      "original_text": "Toilettas: tandenborstel, tandpasta, kam/borstel, douchegel/zeep, lippenbalsem, shampoo (geen deo/parfum)",
+      "cleaned_text": "Toilettas: tandenborstel, tandpasta, kam/borstel, douchegel/zeep, lippenbalsem, shampoo (geen deo/parfum)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 56,
+      "id": "tip-6-56-washandjes-en-handdoeken-voldoende",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Washandjes en handdoeken (voldoende!)",
+      "body": null,
+      "original_text": "Washandjes en handdoeken (voldoende!)",
+      "cleaned_text": "Washandjes en handdoeken (voldoende!)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 57,
+      "id": "tip-6-57-smartphone-oplader-koptelefoon-of-oortjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Smartphone, oplader, koptelefoon of oortjes",
+      "body": null,
+      "original_text": "Smartphone, oplader, koptelefoon of oortjes",
+      "cleaned_text": "Smartphone, oplader, koptelefoon of oortjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 58,
+      "id": "tip-6-58-iets-om-je-bezig-te-houden-boek-tijdschrift-ipad",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Iets om je bezig te houden: boek, tijdschrift, ipad",
+      "body": null,
+      "original_text": "Iets om je bezig te houden: boek, tijdschrift, ipad",
+      "cleaned_text": "Iets om je bezig te houden: boek, tijdschrift, ipad",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 59,
+      "id": "tip-6-59-kleding-comfortabel-gemakkelijk-ifv-borstvoeding",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Kleding (comfortabel + gemakkelijk ifv borstvoeding)",
+      "body": null,
+      "original_text": "Kleding (comfortabel + gemakkelijk ifv borstvoeding)",
+      "cleaned_text": "Kleding (comfortabel + gemakkelijk ifv borstvoeding)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 60,
+      "id": "tip-6-60-enkele-paren-warme-sokken",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Enkele paren warme sokken",
+      "body": null,
+      "original_text": "Enkele paren warme sokken",
+      "cleaned_text": "Enkele paren warme sokken",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 61,
+      "id": "tip-6-61-doosje-met-haarelastiekjes-en-speldjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Doosje met haarelastiekjes en speldjes",
+      "body": null,
+      "original_text": "Doosje met haarelastiekjes en speldjes",
+      "cleaned_text": "Doosje met haarelastiekjes en speldjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 62,
+      "id": "tip-6-62-pak-koekjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Pak koekjes",
+      "body": null,
+      "original_text": "Pak koekjes",
+      "cleaned_text": "Pak koekjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 63,
+      "id": "tip-6-63-pakje-druivensuiker-energie-milkshake",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Pakje druivensuiker / energie-milkshake",
+      "body": null,
+      "original_text": "Pakje druivensuiker / energie-milkshake",
+      "cleaned_text": "Pakje druivensuiker / energie-milkshake",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 64,
+      "id": "tip-6-64-fles-water",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Fles water",
+      "body": null,
+      "original_text": "Fles water",
+      "cleaned_text": "Fles water",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 65,
+      "id": "tip-6-65-dekentjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Dekentjes",
+      "body": null,
+      "original_text": "Dekentjes",
+      "cleaned_text": "Dekentjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 66,
+      "id": "tip-6-66-kersenpitkussen-of-warmwaterkruik",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Kersenpitkussen of warmwaterkruik",
+      "body": null,
+      "original_text": "Kersenpitkussen of warmwaterkruik",
+      "cleaned_text": "Kersenpitkussen of warmwaterkruik",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 67,
+      "id": "tip-6-67-borstvoedgingskussen",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de mama (kraamafdeling)",
+      "title": "Borstvoedgingskussen",
+      "body": null,
+      "original_text": "Borstvoedgingskussen",
+      "cleaned_text": "Borstvoedgingskussen",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-mama-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 68,
+      "id": "tip-6-68-bodyhemdjes-2",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Bodyhemdjes (2)",
+      "body": "1 gekruiste body, maat 50 en 56",
+      "original_text": "voor de baby (verloskamer) | Bodyhemdjes (2) | 1 gekruiste body, maat 50 en 56",
+      "cleaned_text": "voor de baby (verloskamer) | Bodyhemdjes (2) | 1 gekruiste body, maat 50 en 56",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 69,
+      "id": "tip-6-69-handdoekje-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Handdoekje (1)",
+      "body": null,
+      "original_text": "Handdoekje (1)",
+      "cleaned_text": "Handdoekje (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 70,
+      "id": "tip-6-70-kruippakjes-of-pyjama-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Kruippakjes of pyjama (1)",
+      "body": null,
+      "original_text": "Kruippakjes of pyjama (1)",
+      "cleaned_text": "Kruippakjes of pyjama (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 71,
+      "id": "tip-6-71-mutsje-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Mutsje (1)",
+      "body": null,
+      "original_text": "Mutsje (1)",
+      "cleaned_text": "Mutsje (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 72,
+      "id": "tip-6-72-sokjes-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Sokjes (1)",
+      "body": null,
+      "original_text": "Sokjes (1)",
+      "cleaned_text": "Sokjes (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 73,
+      "id": "tip-6-73-anti-krabwantjes-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Anti-krabwantjes (1)",
+      "body": null,
+      "original_text": "Anti-krabwantjes (1)",
+      "cleaned_text": "Anti-krabwantjes (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 74,
+      "id": "tip-6-74-dekentje-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Dekentje (1)",
+      "body": null,
+      "original_text": "Dekentje (1)",
+      "cleaned_text": "Dekentje (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 75,
+      "id": "tip-6-75-slabbetje-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Slabbetje (1)",
+      "body": null,
+      "original_text": "Slabbetje (1)",
+      "cleaned_text": "Slabbetje (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 76,
+      "id": "tip-6-76-tetradoek-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Tetradoek (1)",
+      "body": null,
+      "original_text": "Tetradoek (1)",
+      "cleaned_text": "Tetradoek (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 77,
+      "id": "tip-6-77-tutje",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (verloskamer)",
+      "title": "Tutje",
+      "body": null,
+      "original_text": "Tutje",
+      "cleaned_text": "Tutje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-verloskamer"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 78,
+      "id": "tip-6-78-bodyhemdjes-5",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Bodyhemdjes (5)",
+      "body": null,
+      "original_text": "voor de baby (kraamafdeling) | Bodyhemdjes (5)",
+      "cleaned_text": "voor de baby (kraamafdeling) | Bodyhemdjes (5)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 79,
+      "id": "tip-6-79-handdoekje-3",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Handdoekje (3)",
+      "body": null,
+      "original_text": "Handdoekje (3)",
+      "cleaned_text": "Handdoekje (3)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 80,
+      "id": "tip-6-80-kruippakjes-of-pyjama-6",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Kruippakjes of pyjama (6)",
+      "body": null,
+      "original_text": "Kruippakjes of pyjama (6)",
+      "cleaned_text": "Kruippakjes of pyjama (6)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 81,
+      "id": "tip-6-81-mutsje-1",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Mutsje (1)",
+      "body": null,
+      "original_text": "Mutsje (1)",
+      "cleaned_text": "Mutsje (1)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 82,
+      "id": "tip-6-82-sokjes-3",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Sokjes (3)",
+      "body": null,
+      "original_text": "Sokjes (3)",
+      "cleaned_text": "Sokjes (3)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 83,
+      "id": "tip-6-83-tetradoek-2",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Tetradoek (2)",
+      "body": null,
+      "original_text": "Tetradoek (2)",
+      "cleaned_text": "Tetradoek (2)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 84,
+      "id": "tip-6-84-dekentje-2",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Dekentje (2)",
+      "body": null,
+      "original_text": "Dekentje (2)",
+      "cleaned_text": "Dekentje (2)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 85,
+      "id": "tip-6-85-wantjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Wantjes",
+      "body": null,
+      "original_text": "Wantjes",
+      "cleaned_text": "Wantjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 86,
+      "id": "tip-6-86-jasje",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Jasje",
+      "body": null,
+      "original_text": "Jasje",
+      "cleaned_text": "Jasje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 87,
+      "id": "tip-6-87-maxi-cosi-of-draagbaar-autostoeltje",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Maxi-Cosi of draagbaar autostoeltje",
+      "body": null,
+      "original_text": "Maxi-Cosi of draagbaar autostoeltje",
+      "cleaned_text": "Maxi-Cosi of draagbaar autostoeltje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 88,
+      "id": "tip-6-88-slabbetjes-2",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Slabbetjes (2)",
+      "body": null,
+      "original_text": "Slabbetjes (2)",
+      "cleaned_text": "Slabbetjes (2)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 89,
+      "id": "tip-6-89-tutje",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Tutje",
+      "body": null,
+      "original_text": "Tutje",
+      "cleaned_text": "Tutje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 90,
+      "id": "tip-6-90-toilettasje-reinigingsmelk-zachte-zeep-badthermometer-haarborstel-watjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Toilettasje: reinigingsmelk, zachte zeep, badthermometer, haarborstel, watjes",
+      "body": null,
+      "original_text": "Toilettasje: reinigingsmelk, zachte zeep, badthermometer, haarborstel, watjes",
+      "cleaned_text": "Toilettasje: reinigingsmelk, zachte zeep, badthermometer, haarborstel, watjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 91,
+      "id": "tip-6-91-lege-zakken-tassen-voor-cadeau-s-en-ziekenhuisspullen",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de baby (kraamafdeling)",
+      "title": "Lege zakken/tassen voor cadeau's en ziekenhuisspullen",
+      "body": null,
+      "original_text": "Lege zakken/tassen voor cadeau's en ziekenhuisspullen",
+      "cleaned_text": "Lege zakken/tassen voor cadeau's en ziekenhuisspullen",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-baby-kraamafdeling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 92,
+      "id": "tip-6-92-boek",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de papa",
+      "title": "Boek",
+      "body": null,
+      "original_text": "voor de papa | Boek",
+      "cleaned_text": "voor de papa | Boek",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-papa"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 93,
+      "id": "tip-6-93-extra-set-kleren",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de papa",
+      "title": "Extra set kleren",
+      "body": null,
+      "original_text": "Extra set kleren",
+      "cleaned_text": "Extra set kleren",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-papa"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 94,
+      "id": "tip-6-94-pak-koekjes",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de papa",
+      "title": "Pak koekjes",
+      "body": null,
+      "original_text": "Pak koekjes",
+      "cleaned_text": "Pak koekjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-papa"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 95,
+      "id": "tip-6-95-toiletzak",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de papa",
+      "title": "Toiletzak",
+      "body": null,
+      "original_text": "Toiletzak",
+      "cleaned_text": "Toiletzak",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-papa"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 96,
+      "id": "tip-6-96-handdoek",
+      "group_nr": 6,
+      "group_title": "BEVALLINGSTAS",
+      "app_module": "hospital_bag",
+      "category": "voor de papa",
+      "title": "Handdoek",
+      "body": null,
+      "original_text": "Handdoek",
+      "cleaned_text": "Handdoek",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "hospital-bag",
+        "voor-de-papa"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 100,
+      "id": "tip-7-100-de-roze-doos",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "de roze doos",
+      "body": null,
+      "original_text": "gratis pakketten ed | de roze doos | https://www.derozedoos.be/nl/de-roze-doos-0",
+      "cleaned_text": "gratis pakketten ed | de roze doos | https://www.derozedoos.be/nl/de-roze-doos-0",
+      "resource_type": "link",
+      "url": "https://www.derozedoos.be/nl/de-roze-doos-0",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-100-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 101,
+      "id": "tip-7-101-kruidvat",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "kruidvat",
+      "body": null,
+      "original_text": "kruidvat | https://www.kruidvat.be/nl/babykadobox",
+      "cleaned_text": "kruidvat | https://www.kruidvat.be/nl/babykadobox",
+      "resource_type": "link",
+      "url": "https://www.kruidvat.be/nl/babykadobox",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-101-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 102,
+      "id": "tip-7-102-colruyt",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "colruyt",
+      "body": null,
+      "original_text": "colruyt | https://www.colruyt.be/nl/over-colruyt/klantenvoordelen/baby-aan-boord/over-baby-aan-boord",
+      "cleaned_text": "colruyt | https://www.colruyt.be/nl/over-colruyt/klantenvoordelen/baby-aan-boord/over-baby-aan-boord",
+      "resource_type": "link",
+      "url": "https://www.colruyt.be/nl/over-colruyt/klantenvoordelen/baby-aan-boord/over-baby-aan-boord",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-102-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 103,
+      "id": "tip-7-103-baby-boom",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "baby boom",
+      "body": null,
+      "original_text": "baby boom | https://www.babyboom.be/nl/bags",
+      "cleaned_text": "baby boom | https://www.babyboom.be/nl/bags",
+      "resource_type": "link",
+      "url": "https://www.babyboom.be/nl/bags",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-103-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 104,
+      "id": "tip-7-104-baby-dump",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "baby dump",
+      "body": null,
+      "original_text": "baby dump | https://www.baby-dump.nl/gratis-cadeaupakket/aanvragen/?gad_source=1&gclid=Cj0KCQiA1rSsBhDHARIsANB4EJZPdWErSELOdDoNUReURvKF9QPFxNGbT0bq3vXLzZQsT0Nl9xj4_nAaApTsEALw_wcB",
+      "cleaned_text": "baby dump | https://www.baby-dump.nl/gratis-cadeaupakket/aanvragen/?gad_source=1&gclid=Cj0KCQiA1rSsBhDHARIsANB4EJZPdWErSELOdDoNUReURvKF9QPFxNGbT0bq3vXLzZQsT0Nl9xj4_nAaApTsEALw_wcB",
+      "resource_type": "link",
+      "url": "https://www.baby-dump.nl/gratis-cadeaupakket/aanvragen/?gad_source=1&gclid=Cj0KCQiA1rSsBhDHARIsANB4EJZPdWErSELOdDoNUReURvKF9QPFxNGbT0bq3vXLzZQsT0Nl9xj4_nAaApTsEALw_wcB",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-104-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 105,
+      "id": "tip-7-105-zeeman",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "zeeman",
+      "body": null,
+      "original_text": "zeeman | https://www.zeeman.com/nl/gratis-romper",
+      "cleaned_text": "zeeman | https://www.zeeman.com/nl/gratis-romper",
+      "resource_type": "link",
+      "url": "https://www.zeeman.com/nl/gratis-romper",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-105-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 106,
+      "id": "tip-7-106-cm",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "cm",
+      "body": null,
+      "original_text": "cm | https://www.cm.be/nl/diensten-en-voordelen/geboortevoordelen-en-babygeschenk",
+      "cleaned_text": "cm | https://www.cm.be/nl/diensten-en-voordelen/geboortevoordelen-en-babygeschenk",
+      "resource_type": "link",
+      "url": "https://www.cm.be/nl/diensten-en-voordelen/geboortevoordelen-en-babygeschenk",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-106-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 107,
+      "id": "tip-7-107-greenkit",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "greenkit",
+      "body": null,
+      "original_text": "greenkit | https://www.greenkit.be/voor-ouders",
+      "cleaned_text": "greenkit | https://www.greenkit.be/voor-ouders",
+      "resource_type": "link",
+      "url": "https://www.greenkit.be/voor-ouders",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-107-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 108,
+      "id": "tip-7-108-multipharma",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "multipharma",
+      "body": null,
+      "original_text": "multipharma | https://www.multipharma.be/nl/programma-jonge-ouders/coaching-bambino.html",
+      "cleaned_text": "multipharma | https://www.multipharma.be/nl/programma-jonge-ouders/coaching-bambino.html",
+      "resource_type": "link",
+      "url": "https://www.multipharma.be/nl/programma-jonge-ouders/coaching-bambino.html",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-108-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 109,
+      "id": "tip-7-109-boekstart",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "boekstart",
+      "body": null,
+      "original_text": "boekstart | https://www.boekstart.be/een-cadeautje-voor-jou",
+      "cleaned_text": "boekstart | https://www.boekstart.be/een-cadeautje-voor-jou",
+      "resource_type": "link",
+      "url": "https://www.boekstart.be/een-cadeautje-voor-jou",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-109-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 110,
+      "id": "tip-7-110-de-blije-doos",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "de blije doos",
+      "body": null,
+      "original_text": "de blije doos | https://deblijedoos.nl/",
+      "cleaned_text": "de blije doos | https://deblijedoos.nl/",
+      "resource_type": "link",
+      "url": "https://deblijedoos.nl/",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-110-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 111,
+      "id": "tip-7-111-bakkerij-aernaoudt",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis pakketten ed",
+      "title": "bakkerij aernaoudt",
+      "body": null,
+      "original_text": "bakkerij aernaoudt | https://bakkerijaernoudt.be/geboorte",
+      "cleaned_text": "bakkerij aernaoudt | https://bakkerijaernoudt.be/geboorte",
+      "resource_type": "link",
+      "url": "https://bakkerijaernoudt.be/geboorte",
+      "tags": [
+        "freebies-discounts",
+        "gratis-pakketten-ed"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-111-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 113,
+      "id": "tip-7-113-albert-heijn-gratis-bezorging-1-maand",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "gratis levering",
+      "title": "albert heijn (gratis bezorging 1 maand)",
+      "body": null,
+      "original_text": "gratis levering | albert heijn (gratis bezorging 1 maand) | https://www.ah.nl/bezorgbundel",
+      "cleaned_text": "gratis levering | albert heijn (gratis bezorging 1 maand) | https://www.ah.nl/bezorgbundel",
+      "resource_type": "link",
+      "url": "https://www.ah.nl/bezorgbundel",
+      "tags": [
+        "freebies-discounts",
+        "gratis-levering"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-113-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 115,
+      "id": "tip-7-115-luiers",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "aanbiedingen",
+      "title": "luiers",
+      "body": null,
+      "original_text": "aanbiedingen | luiers | https://www.luieraanbiedingen.net/babydoekjes/?country=be",
+      "cleaned_text": "aanbiedingen | luiers | https://www.luieraanbiedingen.net/babydoekjes/?country=be",
+      "resource_type": "link",
+      "url": "https://www.luieraanbiedingen.net/babydoekjes/?country=be",
+      "tags": [
+        "freebies-discounts",
+        "aanbiedingen"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-115-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 116,
+      "id": "tip-7-116-varia",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "aanbiedingen",
+      "title": "varia",
+      "body": null,
+      "original_text": "varia | https://www.bol.com/be/nl/l/babyspullen-aanbiedingen/11271/58334/",
+      "cleaned_text": "varia | https://www.bol.com/be/nl/l/babyspullen-aanbiedingen/11271/58334/",
+      "resource_type": "link",
+      "url": "https://www.bol.com/be/nl/l/babyspullen-aanbiedingen/11271/58334/",
+      "tags": [
+        "freebies-discounts",
+        "aanbiedingen"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-lijst-tips-116-8-1"
+      ]
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 118,
+      "id": "tip-7-118-kortingen",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "kortingen",
+      "title": "kortingen",
+      "body": null,
+      "original_text": "kortingen",
+      "cleaned_text": "kortingen",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "kortingen"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 119,
+      "id": "tip-7-119-ava",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "(zie bonnen in map)",
+      "title": "AVA",
+      "body": "10 | min. aankoop: €50",
+      "original_text": "(zie bonnen in map) | AVA | 10 | min. aakoop: €50",
+      "cleaned_text": "(zie bonnen in map) | AVA | 10 | min. aankoop: €50",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "zie-bonnen-in-map"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 120,
+      "id": "tip-7-120-c-a",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "(zie bonnen in map)",
+      "title": "C&A",
+      "body": "0.2 | min. aankoop: €40",
+      "original_text": "C&A | 0.2 | min. aakoop: €40",
+      "cleaned_text": "C&A | 0.2 | min. aankoop: €40",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "zie-bonnen-in-map"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 121,
+      "id": "tip-7-121-dream-baby",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "(zie bonnen in map)",
+      "title": "DREAM BABY",
+      "body": "10 | min. aankoop: €50",
+      "original_text": "DREAM BABY | 10 | min. aakoop: €50",
+      "cleaned_text": "DREAM BABY | 10 | min. aankoop: €50",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "zie-bonnen-in-map"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 122,
+      "id": "tip-7-122-hello-fresh",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "x2",
+      "title": "HELLO FRESH",
+      "body": "75 | 3 boxen te kopen",
+      "original_text": "x2 | HELLO FRESH | 75 | 3 boxen te kopen",
+      "cleaned_text": "x2 | HELLO FRESH | 75 | 3 boxen te kopen",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "x2"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 123,
+      "id": "tip-7-123-kiabi",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "x2",
+      "title": "KIABI",
+      "body": "0.5 | enkel op favoriete artikel",
+      "original_text": "KIABI | 0.5 | enkel op favoriete artiekel",
+      "cleaned_text": "KIABI | 0.5 | enkel op favoriete artikel",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "x2"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 124,
+      "id": "tip-7-124-tadaaz",
+      "group_nr": 7,
+      "group_title": "GRATIS BABY SPULLEN + KORTINGEN",
+      "app_module": "freebies_discounts",
+      "category": "x2",
+      "title": "TADAAZ",
+      "body": "0.1 | min. aankoop: €75",
+      "original_text": "TADAAZ | 0.1 | en 2 tetradoeken | min. aakoop: €75",
+      "cleaned_text": "TADAAZ | 0.1 | en 2 tetradoeken | min. aankoop: €75",
+      "resource_type": "korting",
+      "url": null,
+      "tags": [
+        "freebies-discounts",
+        "x2"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 133,
+      "id": "tip-8-133-luiers",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "luiers",
+      "body": null,
+      "original_text": "luiers",
+      "cleaned_text": "luiers",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 134,
+      "id": "tip-8-134-verschoonmatje-of-handdoek",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "verschoonmatje of handdoek",
+      "body": null,
+      "original_text": "verschoonmatje of handdoek",
+      "cleaned_text": "verschoonmatje of handdoek",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 135,
+      "id": "tip-8-135-papieren-zakdoeken",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "papieren zakdoeken",
+      "body": null,
+      "original_text": "papieren zakdoeken",
+      "cleaned_text": "papieren zakdoeken",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 136,
+      "id": "tip-8-136-vochtige-doekjes",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "vochtige doekjes",
+      "body": null,
+      "original_text": "vochtige doekjes",
+      "cleaned_text": "vochtige doekjes",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 137,
+      "id": "tip-8-137-vakje-voor-vuile-luiers-of-kledij",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "vakje voor vuile luiers of kledij",
+      "body": null,
+      "original_text": "vakje voor vuile luiers of kledij",
+      "cleaned_text": "vakje voor vuile luiers of kledij",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 138,
+      "id": "tip-8-138-slabbetje",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "slabbetje",
+      "body": null,
+      "original_text": "slabbetje",
+      "cleaned_text": "slabbetje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 139,
+      "id": "tip-8-139-reverse-kleding",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "reverse kleding",
+      "body": null,
+      "original_text": "reverse kleding",
+      "cleaned_text": "reverse kleding",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 140,
+      "id": "tip-8-140-tutje",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "tutje",
+      "body": null,
+      "original_text": "tutje",
+      "cleaned_text": "tutje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 141,
+      "id": "tip-8-141-reserve-tutje",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "reserve tutje",
+      "body": null,
+      "original_text": "reserve tutje",
+      "cleaned_text": "reserve tutje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 142,
+      "id": "tip-8-142-fysiologisch-water-kompressen-pleisters-ontsmettingsmiddel",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "fysiologisch water, kompressen,pleisters, ontsmettingsmiddel)",
+      "body": "fysiologisch water, kompressen,pleisters, ontsmettingsmiddel)",
+      "original_text": "mini EHBO-kit | fysiologisch water, kompressen,pleisters, ontsmettingsmiddel)",
+      "cleaned_text": "mini EHBO-kit | fysiologisch water, kompressen,pleisters, ontsmettingsmiddel)",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 143,
+      "id": "tip-8-143-knuffel",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": null,
+      "title": "knuffel",
+      "body": null,
+      "original_text": "knuffel",
+      "cleaned_text": "knuffel",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 145,
+      "id": "tip-8-145-melkpoeder",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": "indien flesvoeding",
+      "title": "melkpoeder",
+      "body": null,
+      "original_text": "INDIEN FLESVOEDING | melkpoeder",
+      "cleaned_text": "INDIEN FLESVOEDING | melkpoeder",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag",
+        "indien-flesvoeding"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 146,
+      "id": "tip-8-146-water-voor-voorbereiding",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": "indien flesvoeding",
+      "title": "water voor voorbereiding",
+      "body": null,
+      "original_text": "water voor voorbereiding",
+      "cleaned_text": "water voor voorbereiding",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag",
+        "indien-flesvoeding"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 147,
+      "id": "tip-8-147-fles-met-speen-reservefles",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": "indien flesvoeding",
+      "title": "fles met speen + reservefles",
+      "body": null,
+      "original_text": "fles met speen + reservefles",
+      "cleaned_text": "fles met speen + reservefles",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag",
+        "indien-flesvoeding"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 148,
+      "id": "tip-8-148-borstcompressen",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": "indien borstvoeding",
+      "title": "borstcompressen",
+      "body": null,
+      "original_text": "INDIEN BORSTVOEDING | borstcompressen",
+      "cleaned_text": "INDIEN BORSTVOEDING | borstcompressen",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag",
+        "indien-borstvoeding"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 149,
+      "id": "tip-8-149-dekentje",
+      "group_nr": 8,
+      "group_title": "verzorgingstas",
+      "app_module": "care_bag",
+      "category": "indien borstvoeding",
+      "title": "dekentje",
+      "body": null,
+      "original_text": "dekentje",
+      "cleaned_text": "dekentje",
+      "resource_type": null,
+      "url": null,
+      "tags": [
+        "care-bag",
+        "indien-borstvoeding"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 153,
+      "id": "tip-9-153-waar-bevallen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "voor bevalling",
+      "title": "waar bevallen?",
+      "body": null,
+      "original_text": "VOOR BEVALLING | waar bevallen?",
+      "cleaned_text": "VOOR BEVALLING | waar bevallen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "voor-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 154,
+      "id": "tip-9-154-hoe-wil-je-de-weeen-opvangen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "voor bevalling",
+      "title": "hoe wil je de weeën opvangen?",
+      "body": null,
+      "original_text": "hoe wil je de weeën opvangen?",
+      "cleaned_text": "hoe wil je de weeën opvangen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "voor-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 155,
+      "id": "tip-9-155-inleiden-of-niet",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "voor bevalling",
+      "title": "inleiden of niet?",
+      "body": null,
+      "original_text": "inleiden of niet?",
+      "cleaned_text": "inleiden of niet?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "voor-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 156,
+      "id": "tip-9-156-bijzondere-omstandigheden",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "voor bevalling",
+      "title": "bijzondere omstandigheden?",
+      "body": null,
+      "original_text": "bijzondere omstandigheden?",
+      "cleaned_text": "bijzondere omstandigheden?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "voor-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 158,
+      "id": "tip-9-158-sta-je-open-voor-de-aanwezigheid-van-personen-in-opleiding",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "sta je open voor de aanwezigheid van personen in opleiding?",
+      "body": null,
+      "original_text": "BEVALLING | sta je open voor de aanwezigheid van personen in opleiding?",
+      "cleaned_text": "BEVALLING | sta je open voor de aanwezigheid van personen in opleiding?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 159,
+      "id": "tip-9-159-type-bevalling-bed-bad-kruk-hurkend",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "type bevalling (bed, bad, kruk, hurkend)?",
+      "body": null,
+      "original_text": "type bevalling (bed, bad, kruk, hurkend)?",
+      "cleaned_text": "type bevalling (bed, bad, kruk, hurkend)?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 160,
+      "id": "tip-9-160-wat-is-toegestaan-om-comfort-te-verhogen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wat is toegestaan om comfort te verhogen?",
+      "body": null,
+      "original_text": "wat is toegestaan om comfort te verhogen?",
+      "cleaned_text": "wat is toegestaan om comfort te verhogen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 161,
+      "id": "tip-9-161-pijnstillers-toegelaten",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "pijnstillers toegelaten?",
+      "body": null,
+      "original_text": "pijnstillers toegelaten?",
+      "cleaned_text": "pijnstillers toegelaten?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 162,
+      "id": "tip-9-162-placenta-nageboorte-zien-en-of-meenemen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "placenta/nageboorte zien en/of meenemen?",
+      "body": null,
+      "original_text": "placenta/nageboorte zien en/of meenemen?",
+      "cleaned_text": "placenta/nageboorte zien en/of meenemen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 163,
+      "id": "tip-9-163-wie-haalt-baby-eruit",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wie haalt baby eruit?",
+      "body": null,
+      "original_text": "wie haalt baby eruit?",
+      "cleaned_text": "wie haalt baby eruit?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 164,
+      "id": "tip-9-164-wie-mag-baby-eerst-vasthouden",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wie mag baby eerst vasthouden?",
+      "body": null,
+      "original_text": "wie mag baby eerst vasthouden?",
+      "cleaned_text": "wie mag baby eerst vasthouden?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 165,
+      "id": "tip-9-165-wie-knipt-navelstreng-door",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wie knipt navelstreng door?",
+      "body": null,
+      "original_text": "wie knipt navelstreng door?",
+      "cleaned_text": "wie knipt navelstreng door?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 166,
+      "id": "tip-9-166-wat-als-er-iets-misloopt",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wat als er iets misloopt?",
+      "body": "plan B / C ?",
+      "original_text": "wat als er iets misloopt? | plan B / C ?",
+      "cleaned_text": "wat als er iets misloopt? | plan B / C ?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 167,
+      "id": "tip-9-167-bijzondere-omstandigheden",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "bijzondere omstandigheden?",
+      "body": null,
+      "original_text": "bijzondere omstandigheden?",
+      "cleaned_text": "bijzondere omstandigheden?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 168,
+      "id": "tip-9-168-wie-neemt-beslissingen-als-ouders-niet-meer-in-staat-zijn",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "bevalling",
+      "title": "wie neemt beslissingen als ouders niet meer in staat zijn?",
+      "body": null,
+      "original_text": "wie neemt beslissingen als ouders niet meer in staat zijn?",
+      "cleaned_text": "wie neemt beslissingen als ouders niet meer in staat zijn?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 170,
+      "id": "tip-9-170-wie-komt-wanneer-op-bezoek",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "na bevalling",
+      "title": "wie komt (wanneer) op bezoek?",
+      "body": null,
+      "original_text": "NA BEVALLING | wie komt (wanneer) op bezoek?",
+      "cleaned_text": "NA BEVALLING | wie komt (wanneer) op bezoek?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "na-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 171,
+      "id": "tip-9-171-wie-moet-wat-meenemen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "na bevalling",
+      "title": "wie moet wat meenemen?",
+      "body": null,
+      "original_text": "wie moet wat meenemen?",
+      "cleaned_text": "wie moet wat meenemen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "na-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 172,
+      "id": "tip-9-172-wat-wel-niet-doen",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "na bevalling",
+      "title": "wat wel/niet doen?",
+      "body": null,
+      "original_text": "wat wel/niet doen?",
+      "cleaned_text": "wat wel/niet doen?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "na-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 173,
+      "id": "tip-9-173-borstvoeding",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "na bevalling",
+      "title": "borstvoeding?",
+      "body": null,
+      "original_text": "borstvoeding?",
+      "cleaned_text": "borstvoeding?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "na-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "LIJST TIPS",
+      "source_row": 174,
+      "id": "tip-9-174-bijzondere-omstandigheden",
+      "group_nr": 9,
+      "group_title": "GEBOORTEPLAN",
+      "app_module": "birth_plan",
+      "category": "na bevalling",
+      "title": "bijzondere omstandigheden?",
+      "body": null,
+      "original_text": "bijzondere omstandigheden?",
+      "cleaned_text": "bijzondere omstandigheden?",
+      "resource_type": "vraag",
+      "url": null,
+      "tags": [
+        "birth-plan",
+        "na-bevalling"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "APP CONTENT",
+      "source_row": 1,
+      "id": "tip-10-misselijkheid",
+      "group_nr": 10,
+      "group_title": "TIJDENS DE ZWANGERSCHAP",
+      "app_module": "general_tips",
+      "category": "welzijn",
+      "title": "Wat helpt bij misselijkheid?",
+      "body": "Bij hevige misselijkheid kunnen gemberpilletjes en droge voeding helpen. Bespreek dit met je apotheek. Bij aanhoudende misselijkheid maak je best een afspraak bij je gynaecoloog.",
+      "original_text": "Bij hevige misselijkheid kunnen gemberpilletjes en droge voeding helpen. Daarvoor spreek je best jouw apotheek aan. Bij aanhoudende misselijkheid maak je best een afspraak met de gynaecoloog.",
+      "cleaned_text": "Bij hevige misselijkheid kunnen gemberpilletjes en droge voeding helpen. Bespreek dit met je apotheek. Bij aanhoudende misselijkheid maak je best een afspraak bij je gynaecoloog.",
+      "resource_type": "praktische tip",
+      "url": null,
+      "tags": [
+        "misselijkheid",
+        "welzijn",
+        "zwangerschap"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    }
+  ],
+  "summary": {
+    "group_count": 10,
+    "item_count": 140
+  }
+}
