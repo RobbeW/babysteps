@@ -202,9 +202,49 @@
       "domain": "cm.be",
       "category": "administratie",
       "verified_at": null
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 51,
+      "id": "resource-kind-en-gezin-2025",
+      "label": "Kind en Gezin",
+      "url": "https://www.kindengezin.be/",
+      "domain": "kindengezin.be",
+      "category": "officiële info",
+      "verified_at": "2026-07-11"
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 13,
+      "id": "resource-1712-2025",
+      "label": "1712 - hulp bij geweld, misbruik en kindermishandeling",
+      "url": "https://www.1712.be/",
+      "domain": "1712.be",
+      "category": "hulp en welzijn",
+      "verified_at": "2026-07-11"
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 7,
+      "id": "resource-vroedvrouwen-be-2025",
+      "label": "Vroedvrouwen.be - zoek een vroedvrouw",
+      "url": "https://www.vroedvrouwen.be/",
+      "domain": "vroedvrouwen.be",
+      "category": "zorg",
+      "verified_at": "2026-07-11"
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 28,
+      "id": "resource-groeipakket-2025",
+      "label": "Groeipakket - startbedrag",
+      "url": "https://www.groeipakket.be/",
+      "domain": "groeipakket.be",
+      "category": "administratie",
+      "verified_at": "2026-07-11"
     }
   ],
   "summary": {
-    "item_count": 20
+    "item_count": 24
   }
 }

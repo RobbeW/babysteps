@@ -56,9 +56,7 @@
       "app_module": "general_tips",
       "item_ids": [
         "tip-4-25-https-geborenin-gent",
-        "tip-4-26-geborgen-geboorte-0478021465-heel-dichtbij",
-        "tip-4-27-https-www-vroedvrouwendebron-be",
-        "tip-4-28-nathalie-baeyens-vroedvrouw"
+        "tip-4-27-https-www-vroedvrouwendebron-be"
       ]
     },
     {
@@ -240,6 +238,45 @@
       "app_module": "general_tips",
       "item_ids": [
         "tip-10-misselijkheid"
+      ]
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 10,
+      "id": "tip-group-11-gezond-zwanger",
+      "group_nr": 11,
+      "title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-11-gezond-eten-en-drinken",
+        "tip-11-voedselveiligheid",
+        "tip-11-infecties-voorkomen",
+        "tip-11-geneesmiddelen-en-onderzoeken",
+        "tip-11-zorgen-en-steun"
+      ]
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 15,
+      "id": "tip-group-12-alarmsignalen",
+      "group_nr": 12,
+      "title": "ALARMSIGNALEN",
+      "app_module": "safety_guidance",
+      "item_ids": [
+        "tip-12-neem-contact-op-bij-alarmsignalen"
+      ]
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 5,
+      "id": "tip-group-13-zorg-en-hulp",
+      "group_nr": 13,
+      "title": "ZORG EN HULP",
+      "app_module": "general_tips",
+      "item_ids": [
+        "tip-13-je-zorgteam",
+        "tip-13-kind-en-gezin-lijn",
+        "tip-13-startgesprek-kind-en-gezin"
       ]
     }
   ],
@@ -550,26 +587,6 @@
     },
     {
       "source_sheet": "LIJST TIPS",
-      "source_row": 26,
-      "id": "tip-4-26-geborgen-geboorte-0478021465-heel-dichtbij",
-      "group_nr": 4,
-      "group_title": "KRAAMHULP -> VROEDVROUW",
-      "app_module": "general_tips",
-      "category": null,
-      "title": "Geborgen geboorte 0478021465 (heel dichtbij)",
-      "body": null,
-      "original_text": "Geborgen geboorte 0478021465 (heel dichtbij)",
-      "cleaned_text": "Geborgen geboorte 0478021465 (heel dichtbij)",
-      "resource_type": null,
-      "url": null,
-      "tags": [
-        "general-tips"
-      ],
-      "favorite": false,
-      "resource_ids": []
-    },
-    {
-      "source_sheet": "LIJST TIPS",
       "source_row": 27,
       "id": "tip-4-27-https-www-vroedvrouwendebron-be",
       "group_nr": 4,
@@ -589,26 +606,6 @@
       "resource_ids": [
         "resource-lijst-tips-27-5-1"
       ]
-    },
-    {
-      "source_sheet": "LIJST TIPS",
-      "source_row": 28,
-      "id": "tip-4-28-nathalie-baeyens-vroedvrouw",
-      "group_nr": 4,
-      "group_title": "KRAAMHULP -> VROEDVROUW",
-      "app_module": "general_tips",
-      "category": null,
-      "title": "Nathalie Baeyens vroedvrouw",
-      "body": null,
-      "original_text": "Nathalie Baeyens vroedvrouw",
-      "cleaned_text": "Nathalie Baeyens vroedvrouw",
-      "resource_type": null,
-      "url": null,
-      "tags": [
-        "general-tips"
-      ],
-      "favorite": false,
-      "resource_ids": []
     },
     {
       "source_sheet": "LIJST TIPS",
@@ -3191,10 +3188,213 @@
       ],
       "favorite": false,
       "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 10,
+      "id": "tip-11-gezond-eten-en-drinken",
+      "group_nr": 11,
+      "group_title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "category": "voeding",
+      "title": "Eet gevarieerd en drink voldoende water",
+      "body": "Je hoeft niet voor twee te eten. Eet regelmatig, evenwichtig en gevarieerd en drink dagelijks voldoende water. Drink geen alcohol tijdens je zwangerschap.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 10: gezond voedingspatroon tijdens de zwangerschap.",
+      "cleaned_text": "Eet regelmatig, evenwichtig en gevarieerd en drink dagelijks voldoende water. Drink geen alcohol tijdens je zwangerschap.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "voeding",
+        "alcohol",
+        "gezond-zwanger"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 10,
+      "id": "tip-11-voedselveiligheid",
+      "group_nr": 11,
+      "group_title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "category": "voeding",
+      "title": "Let extra op voedselveiligheid",
+      "body": "Vermijd rauw of halfdoorbakken vlees, rauwe eieren en producten met rauwe of niet-gepasteuriseerde melk. Was groenten en fruit grondig, verhit maaltijden goed en bewaar voeding koel.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 10: richtlijnen over voedselveiligheid.",
+      "cleaned_text": "Vermijd rauw vlees, rauwe eieren en niet-gepasteuriseerde melk. Was groenten en fruit, verhit maaltijden goed en bewaar voeding koel.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "voeding",
+        "voedselveiligheid",
+        "gezond-zwanger"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 11,
+      "id": "tip-11-infecties-voorkomen",
+      "group_nr": 11,
+      "group_title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "category": "gezondheid",
+      "title": "Bescherm jezelf tegen infecties",
+      "body": "Draag handschoenen bij tuinieren of contact met aarde en vermijd contact met kattenuitwerpselen. Was je handen zorgvuldig na contact met speeksel of urine van jonge kinderen en vermijd mondcontact met gebruikt eetgerei of fopspenen.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 11: infecties voorkomen.",
+      "cleaned_text": "Draag handschoenen bij tuinieren, vermijd kattenuitwerpselen en was je handen zorgvuldig na contact met speeksel of urine van jonge kinderen.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "infecties",
+        "hygiëne",
+        "gezond-zwanger"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 12,
+      "id": "tip-11-geneesmiddelen-en-onderzoeken",
+      "group_nr": 11,
+      "group_title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "category": "gezondheid",
+      "title": "Bespreek geneesmiddelen en onderzoeken",
+      "body": "Neem geen vitaminen of geneesmiddelen zonder advies van je arts of vroedvrouw. Vertel bij een onderzoek, ook bij de tandarts, dat je zwanger bent.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 12: vitaminen, geneesmiddelen en onderzoeken.",
+      "cleaned_text": "Neem geen vitaminen of geneesmiddelen zonder advies en vermeld bij onderzoeken dat je zwanger bent.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "geneesmiddelen",
+        "onderzoeken",
+        "zorgverlener"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 13,
+      "id": "tip-11-zorgen-en-steun",
+      "group_nr": 11,
+      "group_title": "GEZOND ZWANGER",
+      "app_module": "general_tips",
+      "category": "welzijn",
+      "title": "Deel zorgen en aanvaard hulp",
+      "body": "Zwangerschap kan vragen, zorgen en tegenstrijdige gevoelens meebrengen. Praat erover met je partner, omgeving of zorgverlener en vraag hulp wanneer dat nodig is.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 13-14: zorgen, twijfels en steun.",
+      "cleaned_text": "Praat over zorgen en twijfels met je partner, omgeving of zorgverlener en vraag hulp wanneer dat nodig is.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "welzijn",
+        "mentale-gezondheid",
+        "steun"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 15,
+      "id": "tip-12-neem-contact-op-bij-alarmsignalen",
+      "group_nr": 12,
+      "group_title": "ALARMSIGNALEN",
+      "app_module": "safety_guidance",
+      "category": "belangrijk",
+      "title": "Neem contact op bij alarmsignalen",
+      "body": "Neem onmiddellijk contact op met je arts of vroedvrouw als je valt, onverklaarbare pijn, bloedverlies of vochtverlies hebt, of duidelijk minder bewegingen voelt. Neem ook contact op bij hoofdpijn met misselijkheid, maagpijn, troebel zicht of opvallende zwelling. Bij twijfel mag je altijd bellen. Bel 112 bij een levensbedreigende noodsituatie.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 15: alarmsignalen tijdens de zwangerschap.",
+      "cleaned_text": "Neem onmiddellijk contact op met arts of vroedvrouw bij alarmsignalen tijdens de zwangerschap. Bel 112 bij een levensbedreigende noodsituatie.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "alarmsignalen",
+        "arts",
+        "vroedvrouw",
+        "112"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 5,
+      "id": "tip-13-je-zorgteam",
+      "group_nr": 13,
+      "group_title": "ZORG EN HULP",
+      "app_module": "general_tips",
+      "category": "zorg",
+      "title": "Wie kan je ondersteunen?",
+      "body": "Je huisarts, gynaecoloog en vroedvrouw volgen je zwangerschap en herstel mee op. Een kraamverzorgende kan thuis ondersteunen, een kinesitherapeut helpt bij lichaamsveranderingen en herstel, en een kinderarts volgt je baby na de geboorte op.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 5: rollen van zorgverleners.",
+      "cleaned_text": "Huisarts, gynaecoloog, vroedvrouw, kraamverzorgende, kinesitherapeut en kinderarts kunnen elk een rol spelen.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": null,
+      "tags": [
+        "zorgteam",
+        "vroedvrouw",
+        "kraamzorg"
+      ],
+      "favorite": false,
+      "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 51,
+      "id": "tip-13-kind-en-gezin-lijn",
+      "group_nr": 13,
+      "group_title": "ZORG EN HULP",
+      "app_module": "general_tips",
+      "category": "contact",
+      "title": "Kind en Gezin-Lijn",
+      "body": "Je kunt de Kind en Gezin-Lijn bereiken op 078 150 100, van maandag tot en met vrijdag van 8 tot 20 uur. Je kunt er terecht voor informatie, afspraken en vragen over kinderopvang.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 51: Kind en Gezin-Lijn.",
+      "cleaned_text": "Kind en Gezin-Lijn: 078 150 100, op weekdagen van 8 tot 20 uur.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": "https://www.kindengezin.be/",
+      "tags": [
+        "kind-en-gezin",
+        "contact",
+        "kinderopvang"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-kind-en-gezin-2025"
+      ]
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 28,
+      "id": "tip-13-startgesprek-kind-en-gezin",
+      "group_nr": 13,
+      "group_title": "ZORG EN HULP",
+      "app_module": "general_tips",
+      "category": "voorbereiding",
+      "title": "Plan een startgesprek bij Kind en Gezin",
+      "body": "Een startgesprek tijdens de zwangerschap kan helpen om vragen over de eerste periode met je baby, ondersteuning en kinderopvang te bespreken.",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 28: startgesprek tijdens de zwangerschap.",
+      "cleaned_text": "Plan een startgesprek bij Kind en Gezin tijdens de zwangerschap.",
+      "resource_type": "Kind en Gezin · 2025",
+      "url": "https://www.kindengezin.be/",
+      "tags": [
+        "kind-en-gezin",
+        "startgesprek",
+        "voorbereiding"
+      ],
+      "favorite": false,
+      "resource_ids": [
+        "resource-kind-en-gezin-2025"
+      ]
     }
   ],
   "summary": {
-    "group_count": 10,
-    "item_count": 140
+    "group_count": 13,
+    "item_count": 147
   }
 }

@@ -24,7 +24,8 @@ export const appModuleSchema = z.enum([
   "hospital_bag",
   "care_bag",
   "birth_plan",
-  "freebies_discounts"
+  "freebies_discounts",
+  "safety_guidance"
 ]);
 
 export const timelineItemSchema = sourceReferenceSchema.extend({

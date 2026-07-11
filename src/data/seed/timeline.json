@@ -1926,10 +1926,32 @@
       "timing_hint": "na 36 maanden",
       "info_note": null,
       "resource_ids": []
+    },
+    {
+      "source_sheet": "KIND EN GEZIN 2025",
+      "source_row": 28,
+      "id": "timeline-kind-en-gezin-startgesprek",
+      "pregnancy_week": 24,
+      "pregnancy_month": 7,
+      "trimester": 2,
+      "phase": "zwangerschap",
+      "source_start_date": null,
+      "source_end_date": null,
+      "title": "Plan een startgesprek bij Kind en Gezin",
+      "original_text": "Kind en Gezin Zwangerschapsboekje 2025, p. 28: startgesprek tijdens de zwangerschap.",
+      "cleaned_text": "Plan een startgesprek bij Kind en Gezin tijdens de zwangerschap.",
+      "category": "voorbereiding",
+      "priority": "middel",
+      "status": "to_do",
+      "timing_hint": "Rond het tweede trimester",
+      "info_note": "Bron: Kind en Gezin, Zwangerschapsboekje 2025, p. 28.",
+      "resource_ids": [
+        "resource-kind-en-gezin-2025"
+      ]
     }
   ],
   "summary": {
-    "item_count": 96,
+    "item_count": 97,
     "week_marker_count": 51,
     "month_marker_count": 13
   }
