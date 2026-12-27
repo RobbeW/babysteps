@@ -12,6 +12,8 @@ import { getTipGroups, getTipItems, setTipFavorite, type TipItemView } from "@/d
 import { formatTipGroupTitle, formatWorkbookSentence, linkLabel } from "@/features/timeline/timelineTaskPresentation";
 import { cn } from "@/lib/utils";
 
+const discountNotice = <p className="text-sm text-foreground">Kortingen kunnen verlopen zijn. Kijk de voorwaarden na bij de winkel.</p>;
+
 export function TipsScreen() {
   const [items, setItems] = useState<TipItemView[]>([]);
   const [query, setQuery] = useState("");
@@ -83,7 +85,7 @@ export function TipsScreen() {
     }
 
     return scopedItems.filter((item) =>
-      [item.title, item.body, item.category, formatTipGroupTitle(item.group_title), item.group_title, item.cleaned_text, item.url, item.resource_type]
+      [item.title, item.body, item.category, formatTipGroupTitle(item.group_title), item.group_title, item.cleaned_text, item.url, item.resource_type, item.original.title, item.original.body, item.original.category]
         .filter(Boolean)
         .join(" ")
         .toLocaleLowerCase("nl-BE")
@@ -245,6 +247,7 @@ export function TipsScreen() {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-3">
+                  {group.app_module === "freebies_discounts" && discountNotice}
                   {groupItems.map((item) => tipCard(item, true))}
                 </AccordionContent>
               </AccordionItem>
@@ -253,6 +256,7 @@ export function TipsScreen() {
         </Accordion>
       ) : (
         <div className="motion-list space-y-3">
+          {selectedTopic?.app_module === "freebies_discounts" && discountNotice}
           {filteredItems.map((item) => tipCard(item, !!selectedTopic))}
         </div>
       )}

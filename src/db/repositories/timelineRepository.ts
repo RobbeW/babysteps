@@ -1,3 +1,4 @@
+import { timelineCopy } from "@/data/copy";
 import type { TimelineItem, TimelineState } from "@/data/schema";
 import { db } from "@/db/database";
 import { timelineSeed } from "@/db/repositories/seedRepository";
@@ -53,8 +54,12 @@ function defaultTimelineState(itemId: string): TimelineState {
 function mergeTimelineItem(item: TimelineItem, state?: TimelineState): TimelineItemView {
   const mergedState = state ?? defaultTimelineState(item.id);
 
+  const copy = timelineCopy[item.id];
+
   return {
     ...item,
+    title: copy?.title ?? item.title,
+    info_note: copy?.note ?? item.info_note,
     completed: mergedState.completed,
     completed_at: mergedState.completed_at,
     hidden: mergedState.hidden,

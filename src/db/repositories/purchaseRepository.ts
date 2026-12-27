@@ -1,3 +1,4 @@
+import { purchaseCopy } from "@/data/copy";
 import type { PurchaseItem, PurchaseState } from "@/data/schema";
 import { db } from "@/db/database";
 import { purchasesSeed } from "@/db/repositories/seedRepository";
@@ -33,6 +34,7 @@ function mergePurchaseItem(item: PurchaseItem, state?: PurchaseState): PurchaseI
 
   return {
     ...item,
+    ...purchaseCopy[item.id],
     bought: mergedState.bought,
     bought_at: mergedState.bought_at,
     hidden: mergedState.hidden,

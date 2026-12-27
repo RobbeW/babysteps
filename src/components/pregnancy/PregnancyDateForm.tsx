@@ -111,7 +111,7 @@ export function PregnancyDateForm({ profile, onContinue, onSaved }: Props) {
       <Tabs value={method} onValueChange={changeMethod}>
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="last_menstrual_period">Laatste menstruatie</TabsTrigger>
-          <TabsTrigger value="due_date">Uitgerekend</TabsTrigger>
+          <TabsTrigger value="due_date">Uitgerekende datum</TabsTrigger>
         </TabsList>
         <TabsContent key={method} value={method} className="space-y-2">
           <label className="block text-sm font-medium" htmlFor={id}>

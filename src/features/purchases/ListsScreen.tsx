@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
+import { tipCopy } from "@/data/copy";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   getBirthPlanAnswerMap,
@@ -734,10 +735,14 @@ function getTipChecklistPresentation(item: TipItemView): { title: string; body: 
   let body = item.body;
   const pipeParts = item.cleaned_text.split("|").map((part) => part.trim()).filter(Boolean);
 
-  if (pipeParts.length >= 2 && normalizeChecklistText(pipeParts[0]) !== normalizeChecklistText(item.category ?? "")) {
+  if (pipeParts.length >= 2 && normalizeChecklistText(pipeParts[0]) !== normalizeChecklistText(item.original.category ?? "")) {
     title = pipeParts[0];
     body = pipeParts.slice(1).join(" | ");
   }
+
+  // Display wording wins over what was read from the workbook text.
+  title = tipCopy[item.id]?.title ?? title;
+  body = tipCopy[item.id]?.body ?? body;
 
   if (body && normalizeChecklistText(body) === normalizeChecklistText(title)) {
     body = null;

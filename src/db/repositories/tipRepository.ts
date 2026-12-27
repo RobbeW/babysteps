@@ -1,8 +1,11 @@
+import { tipCopy } from "@/data/copy";
 import type { TipItem, TipState } from "@/data/schema";
 import { db } from "@/db/database";
 import { tipsSeed } from "@/db/repositories/seedRepository";
 
 export type TipItemView = TipItem & {
+  // Workbook wording, still needed for pipe parsing and search.
+  original: Pick<TipItem, "title" | "body" | "category">;
   favorite: boolean;
   completed: boolean;
   state_updated_at: string | null;
@@ -31,6 +34,8 @@ function mergeTipItem(item: TipItem, state?: TipState): TipItemView {
 
   return {
     ...item,
+    ...tipCopy[item.id],
+    original: { title: item.title, body: item.body, category: item.category },
     favorite: mergedState.favorite,
     completed: mergedState.completed,
     state_updated_at: state?.updated_at ?? null
