@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
+import { endLaunch } from "@/app/launch";
 import { LoadingStatus } from "@/components/LoadingStatus";
 import { Button } from "@/components/ui/button";
 import { getProfile } from "@/db/repositories";
@@ -28,6 +29,10 @@ export function ProfileGate() {
       isMounted = false;
     };
   }, [attempt]);
+
+  useLayoutEffect(() => {
+    if (status === "ready" || status === "failed") endLaunch();
+  }, [status]);
 
   if (status === "failed") {
     return (

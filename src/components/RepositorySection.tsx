@@ -42,8 +42,8 @@ export function RepositorySection({ source, title, children }: RepositorySection
   const pending = source.status === "loading";
   return (
     <section className="space-y-4" aria-busy={pending}>
-      {!source.hasData && <h1 className="text-2xl font-semibold">{title}</h1>}
-      {pending && !source.hasData && <LoadingStatus />}
+      {source.status === "failed" && !source.hasData && <h1 className="text-2xl font-semibold">{title}</h1>}
+      {pending && !source.hasData && <LoadingStatus title={title} />}
       {source.status === "failed" && (
         <div className="space-y-3 rounded-lg border bg-card p-4">
           <p role="alert">

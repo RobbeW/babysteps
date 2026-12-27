@@ -11,8 +11,67 @@
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
     <title>babysteps</title>
+    <style>
+      /* Launch mark. Inline, so it does not wait for the app. Behaviour: src/app/launch.ts */
+      .launch { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: hsl(180 23% 97%); color: hsl(212 24% 16%); transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .launch__content { position: relative; width: 7rem; height: 7rem; margin-top: -5rem; }
+      /* While loading, the mark stays hidden for 300 ms so a fast start shows nothing. */
+      .launch__mark { display: block; width: 100%; height: 100%; animation: launch-fade 150ms 300ms both; }
+      .launch__step, .launch__toes { transform-box: fill-box; transform-origin: center; }
+      .launch__words { position: absolute; top: calc(100% + 1.25rem); left: 50%; width: min(24rem, calc(100vw - 2rem)); transform: translateX(-50%); text-align: center; visibility: hidden; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .launch__words p { margin: 0; }
+      .launch__title { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
+      .launch__caption { padding-top: 0.375rem; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+      .launch.is-playing .launch__mark { animation: none; }
+      .launch.is-playing .launch__words { visibility: visible; }
+      .launch.is-playing .launch__step { animation: launch-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .launch.is-playing .launch__toes { animation: launch-pop 360ms 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .launch.is-playing .launch__foot--second .launch__step { animation-delay: 130ms; }
+      .launch.is-playing .launch__foot--second .launch__toes { animation-delay: 390ms; }
+      .launch.is-playing .launch__title { animation: launch-rise 260ms 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .launch.is-playing .launch__caption { animation: launch-rise 260ms 460ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .launch.is-seen .launch__step, .launch.is-seen .launch__toes { animation: none !important; }
+      .launch.is-leaving { opacity: 0; pointer-events: none; }
+      @keyframes launch-pop { from { opacity: 0; transform: scale(0.9); } }
+      @keyframes launch-rise { from { opacity: 0; transform: translateY(8px); } }
+      @keyframes launch-fade { from { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .launch.is-playing :is(.launch__step, .launch__toes, .launch__title, .launch__caption) { animation-name: launch-fade; }
+      }
+    </style>
   </head>
   <body>
+    <div id="launch" class="launch" aria-hidden="true">
+      <div class="launch__content">
+        <svg class="launch__mark" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="104" fill="#168A8A" />
+          <g class="launch__foot" fill="#FFFFFF" transform="rotate(-20 196 284)">
+            <ellipse class="launch__step" cx="196" cy="302" rx="55" ry="92" />
+            <g class="launch__toes">
+              <circle cx="140" cy="215" r="18" />
+              <circle cx="171" cy="191" r="20" />
+              <circle cx="208" cy="183" r="21" />
+              <circle cx="244" cy="195" r="19" />
+              <circle cx="273" cy="222" r="16" />
+            </g>
+          </g>
+          <g class="launch__foot launch__foot--second" fill="#F2B880" transform="rotate(23 324 300)">
+            <ellipse class="launch__step" cx="324" cy="318" rx="52" ry="88" />
+            <g class="launch__toes">
+              <circle cx="272" cy="233" r="16" />
+              <circle cx="302" cy="210" r="18" />
+              <circle cx="337" cy="203" r="19" />
+              <circle cx="371" cy="215" r="17" />
+              <circle cx="399" cy="241" r="14" />
+            </g>
+          </g>
+        </svg>
+        <div class="launch__words">
+          <p class="launch__title">babysteps</p>
+          <p class="launch__caption">Een rustige zwangerschapsplanner voor twee.</p>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,10 +1,14 @@
 import { CalendarDays } from "lucide-react";
+import { useLayoutEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { playLaunch } from "@/app/launch";
 import { PregnancyDateForm } from "@/components/pregnancy/PregnancyDateForm";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 
 export function OnboardingScreen() {
   const navigate = useNavigate();
+
+  useLayoutEffect(playLaunch, []);
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center bg-background px-4 py-6 text-foreground">
