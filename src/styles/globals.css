@@ -70,6 +70,19 @@
     font: inherit;
     font-variant-numeric: inherit;
   }
+
+  /* iOS gives native date fields their own minimum width, which ignores the container. */
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  input[type="date"]::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: left;
+  }
 }
 
 @layer components {
@@ -209,12 +222,50 @@
     animation: none !important;
   }
 
+  /* Pressing dims instead of shrinking. */
   :is(button, a, summary):active {
     transform: none !important;
+    opacity: 0.6;
+  }
+
+  /* The navigation marker fades from item to item instead of sliding. */
+  .app-navigation__indicator {
+    display: none;
+  }
+
+  .motion-nav-item::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(hsl(var(--foreground)) 0 0) top / calc(100% - 1.5rem) 3px no-repeat,
+      hsl(var(--secondary));
+    content: "";
+    opacity: 0;
+    transition: opacity var(--motion-medium) var(--ease-out);
+  }
+
+  .motion-nav-item[aria-current="page"]::before {
+    opacity: 1;
+  }
+
+  /* Arrows fade in their new direction. Two names, so the fade restarts on every toggle. */
+  .lucide-chevron-down {
+    animation: feedback-enter var(--motion-medium) var(--ease-out);
+  }
+
+  .lucide-chevron-down.rotate-180,
+  [data-state="open"] > .lucide-chevron-down {
+    animation-name: feedback-enter-open;
   }
 }
 
 @keyframes feedback-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes feedback-enter-open {
   from { opacity: 0; }
   to { opacity: 1; }
 }

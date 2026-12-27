@@ -30,41 +30,55 @@ function leave(launch: HTMLElement) {
   window.setTimeout(() => launch.remove(), leaveMs);
 }
 
-/** Uncovers the app. The mark only fades out when a slow load made it visible. */
+/** Uncovers the app. An intro that index.html started finishes first; otherwise the mark only fades out when a slow load made it visible. */
 export function endLaunch() {
   const launch = document.getElementById("launch");
   if (finished || !launch) return;
+  if (launch.dataset.startedAt) {
+    holdIntro(launch);
+    return;
+  }
   finished = true;
   if (markIsVisible(launch)) leave(launch);
   else launch.remove();
 }
 
-/** Plays the intro once, on the first visit. Any key or pointer press ends it at once. */
+/** Plays the intro on the first visit. From the home screen, index.html already started it on opening. */
 export function playLaunch() {
   const launch = document.getElementById("launch");
   if (finished || !launch) return;
-  if (alreadyLaunched() || document.hidden) {
+  if (launch.dataset.startedAt || alreadyLaunched() || document.hidden) {
     endLaunch();
     return;
   }
 
-  finished = true;
-  rememberLaunch();
-  const app = document.getElementById("root");
   // A mark that is already on screen stays put; only the words join it.
   if (markIsVisible(launch)) launch.classList.add("is-seen");
   launch.classList.add("is-playing");
+  holdIntro(launch);
+}
+
+/** Keeps the intro up for the rest of its time, counted from its first frame. Any key or pointer press ends it at once. */
+function holdIntro(launch: HTMLElement) {
+  finished = true;
+  rememberLaunch();
+  const app = document.getElementById("root");
   app?.setAttribute("inert", "");
 
-  const timer = window.setTimeout(stop, holdMs);
+  let timer: number | undefined;
+  const frame = window.requestAnimationFrame((now) => {
+    const startedAt = Number(launch.dataset.startedAt) || now;
+    timer = window.setTimeout(stop, Math.max(0, holdMs - (now - startedAt)));
+  });
   window.addEventListener("keydown", stop, true);
   window.addEventListener("pointerdown", stop, true);
 
   function stop() {
+    window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
     window.removeEventListener("keydown", stop, true);
     window.removeEventListener("pointerdown", stop, true);
     app?.removeAttribute("inert");
-    if (launch) leave(launch);
+    leave(launch);
   }
 }
