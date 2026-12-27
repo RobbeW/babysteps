@@ -7,8 +7,8 @@ export function OnboardingScreen() {
   const navigate = useNavigate();
 
   return (
-    <main className="motion-page mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center bg-background px-4 py-6 text-foreground">
-      <section className="motion-stagger space-y-4">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center bg-background px-4 py-6 text-foreground">
+      <section className="space-y-4">
         <div className="space-y-2">
           <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <CalendarDays className="h-6 w-6" aria-hidden="true" />

@@ -22,7 +22,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": [
         "warn",
-        { allowConstantExport: true, allowExportNames: ["badgeVariants", "buttonVariants"] }
+        { allowConstantExport: true, allowExportNames: ["buttonVariants"] }
       ]
     }
   }

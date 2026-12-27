@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
+import { LoadingStatus } from "@/components/LoadingStatus";
 import { Button } from "@/components/ui/button";
 import { getProfile } from "@/db/repositories";
 
@@ -49,7 +50,7 @@ export function ProfileGate() {
   if (status === "loading") {
     return (
       <main aria-busy="true" className="mx-auto flex min-h-dvh w-full max-w-md items-center px-4 text-sm">
-        <span role="status">Je planning wordt geladen…</span>
+        <LoadingStatus />
       </main>
     );
   }

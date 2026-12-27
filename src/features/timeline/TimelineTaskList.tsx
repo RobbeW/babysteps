@@ -64,7 +64,7 @@ export function TimelineTaskList({
     // Only filled when nothing is due yet; their own timing line says when.
     const later = visibleItems.filter((item) => item.pregnancy_week !== null && item.pregnancy_week > currentWeek);
     return (
-      <div className={cn("motion-list", spacing)} data-task-list>
+      <div className={spacing} data-task-list>
         {thisWeek.length > 0 && (
           <section className={spacing}>
             <h2 className="text-sm font-semibold">Deze week</h2>
@@ -83,7 +83,7 @@ export function TimelineTaskList({
   }
 
   return (
-    <div className={cn("motion-list", spacing)} data-task-list>
+    <div className={spacing} data-task-list>
       {visibleItems.map((item) => card(item))}
     </div>
   );
@@ -142,7 +142,7 @@ function TimelineTaskCard({
   return (
     <article
       className={cn(
-        "motion-task-card relative rounded-md border p-3 text-sm",
+        "relative rounded-md border p-3 text-sm",
         variant === "embedded" ? "border-border/70 bg-background [&_.text-muted-foreground]:text-foreground" : "bg-card",
         item.completed && "is-complete bg-muted/40"
       )}
@@ -164,7 +164,7 @@ function TimelineTaskCard({
               onClick={() => setOpen((value) => !value)}
             >
               <span className="min-w-0 flex-1 font-medium leading-5 text-foreground">{presentation.title}</span>
-              <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 text-muted-foreground", open && "rotate-180")} aria-hidden="true" />
+              <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150", open && "rotate-180")} aria-hidden="true" />
             </button>
           ) : (
             <div className={cn("font-medium leading-5 text-foreground", item.completed && "line-through")}>

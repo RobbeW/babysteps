@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { LoadingStatus } from "@/components/LoadingStatus";
 import { Button } from "@/components/ui/button";
 import type { RepositoryState } from "@/db/useRepositoryRefresh";
 
@@ -40,9 +41,9 @@ function WriteFailure() {
 export function RepositorySection({ source, title, children }: RepositorySectionProps) {
   const pending = source.status === "loading";
   return (
-    <section className="motion-stagger space-y-4" aria-busy={pending}>
+    <section className="space-y-4" aria-busy={pending}>
       {!source.hasData && <h1 className="text-2xl font-semibold">{title}</h1>}
-      {pending && !source.hasData && <p role="status">Bezig met laden…</p>}
+      {pending && !source.hasData && <LoadingStatus />}
       {source.status === "failed" && (
         <div className="space-y-3 rounded-lg border bg-card p-4">
           <p role="alert">

@@ -75,8 +75,8 @@ function dayNumber(date: string): number {
   return Date.UTC(year, month - 1, day) / 86_400_000;
 }
 
-export async function getTipOfDay(date: string): Promise<TipItemView | null> {
-  const items = (await getTipItems()).filter(
+export function selectTipOfDay<T extends TipItem>(allItems: T[], date: string): T | null {
+  const items = allItems.filter(
     (item) => dailyTipModules.has(item.app_module) && item.resource_type !== "korting" && item.resource_type !== "link"
   );
   if (items.length === 0) {
@@ -85,6 +85,10 @@ export async function getTipOfDay(date: string): Promise<TipItemView | null> {
 
   const sortedItems = [...items].sort((a, b) => a.source_row - b.source_row || a.id.localeCompare(b.id));
   return sortedItems[dayNumber(date) % sortedItems.length];
+}
+
+export async function getTipOfDay(date: string): Promise<TipItemView | null> {
+  return selectTipOfDay(await getTipItems(), date);
 }
 
 export async function getContextualTips(limit = 4): Promise<TipItemView[]> {

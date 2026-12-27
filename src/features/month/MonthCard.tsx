@@ -20,7 +20,7 @@ export function MonthList({
     : months.find((month) => month.weeks.some((week) => week >= currentWeek))?.month ?? months[months.length - 1]?.month;
 
   return (
-    <div className="motion-list space-y-3">
+    <div className="space-y-3">
       {months.length === 0 && <p>Er zijn geen taken per maand.</p>}
       {months.map((month) => (
         <MonthCard

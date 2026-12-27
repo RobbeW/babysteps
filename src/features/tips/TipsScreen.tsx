@@ -184,7 +184,7 @@ export function TipsScreen() {
             <span className="min-w-0 [overflow-wrap:anywhere]">
               Onderwerpen{!topicsOpen && selectedTopic ? ` · ${formatTipGroupTitle(selectedTopic.title)}` : ""}
             </span>
-            <ChevronDown className={cn("h-4 w-4 shrink-0", topicsOpen && "rotate-180")} aria-hidden="true" />
+            <ChevronDown className={cn("h-4 w-4 shrink-0 transition-transform duration-150", topicsOpen && "rotate-180")} aria-hidden="true" />
           </Button>
           <div id="tip-topics" hidden={!topicsOpen} className={topicsOpen ? "tip-filters flex flex-wrap gap-2" : "hidden"}>
             {groups.map((group) => (
@@ -255,7 +255,7 @@ export function TipsScreen() {
           })}
         </Accordion>
       ) : (
-        <div className="motion-list space-y-3">
+        <div className="space-y-3">
           {selectedTopic?.app_module === "freebies_discounts" && discountNotice}
           {filteredItems.map((item) => tipCard(item, !!selectedTopic))}
         </div>
@@ -325,7 +325,7 @@ function TipCard({
               onClick={onToggleExpanded}
             >
               {titleContent}
-              <ChevronDown className={cn("mt-3 h-4 w-4 shrink-0", isExpanded && "rotate-180")} aria-hidden="true" />
+              <ChevronDown className={cn("mt-3 h-4 w-4 shrink-0 transition-transform duration-150", isExpanded && "rotate-180")} aria-hidden="true" />
             </button>
           ) : (
             titleContent
@@ -333,7 +333,7 @@ function TipCard({
         </div>
 
         {isExpanded ? (
-          <div className="motion-content mt-4 space-y-3 border-t pt-3 text-sm leading-6 text-muted-foreground">
+          <div className="mt-4 space-y-3 border-t pt-3 text-sm leading-6 text-muted-foreground">
             {body ? <p className="whitespace-normal break-words">{body}</p> : null}
             {metadata.length > 0 && <p>{metadata.join(" · ")}</p>}
             {item.url ? (

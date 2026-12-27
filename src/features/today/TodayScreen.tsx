@@ -139,7 +139,7 @@ export function TodayScreen() {
         </CardHeader>
         <CardContent className="space-y-3">
           <Progress aria-label="Afgevinkte taken" value={dashboard?.timeline.completion_percentage ?? 0} />
-          <div className="motion-list grid grid-cols-2 gap-2 text-center text-sm">
+          <div className="grid grid-cols-2 gap-2 text-center text-sm">
             <Metric value={dashboard?.timeline.open ?? "..."} label="open" />
             <Metric value={dashboard?.timeline.completed ?? "..."} label="klaar" />
           </div>

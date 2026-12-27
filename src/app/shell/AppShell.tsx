@@ -112,7 +112,7 @@ export function AppShell() {
               end
               className={({ isActive }) =>
                 cn(
-                  "motion-nav-item flex min-h-14 flex-col items-center justify-center gap-1 rounded-md px-1 text-[0.68rem] font-medium text-foreground",
+                  "motion-nav-item flex min-h-14 flex-col items-center justify-center gap-1 rounded-md px-1 text-xs font-medium text-foreground",
                   "active:scale-[0.98]",
                   isActive && "font-semibold"
                 )

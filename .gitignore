@@ -4,6 +4,9 @@ node_modules/
 /build_documents/
 /outputs/
 
+dist/
+.DS_Store
+
 # BEGIN AI IN DE KLAS LOCAL HARNESS
 /.harness/
 /HARNESS_START_HERE.md

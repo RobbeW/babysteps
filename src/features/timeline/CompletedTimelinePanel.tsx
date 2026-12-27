@@ -13,7 +13,7 @@ export function CompletedTimelinePanel({ items, onToggle, currentWeek }: Complet
   }
 
   return (
-    <section className="motion-content space-y-3 rounded-md border border-border/80 bg-card/70 p-3" data-completed-timeline-panel>
+    <section className="space-y-3 rounded-md border border-border/80 bg-card/70 p-3" data-completed-timeline-panel>
       <h2 className="text-sm font-medium">Laatst afgevinkt</h2>
       <TimelineTaskList
         items={items}

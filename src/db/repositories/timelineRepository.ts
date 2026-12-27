@@ -169,8 +169,8 @@ export async function getTimelineItemsForWeekRange(startWeek: number, endWeek: n
   );
 }
 
-export async function getTimelineFocusItems(currentWeek: number, limit = defaultFocusLimit): Promise<TimelineItemView[]> {
-  const items = (await getTimelineItems()).filter(
+export function selectFocusItems(allItems: TimelineItemView[], currentWeek: number, limit = defaultFocusLimit): TimelineItemView[] {
+  const items = allItems.filter(
     (item) => !item.hidden && !item.completed && item.pregnancy_week !== null && !conditionalTaskIds.has(item.id)
   );
   // Birth tasks wait as long as anything else qualifies.
@@ -180,6 +180,10 @@ export async function getTimelineFocusItems(currentWeek: number, limit = default
   const focusItems = dueItems.length > 0 ? dueItems : candidates;
 
   return sortFocusItems(focusItems, currentWeek).slice(0, limit);
+}
+
+export async function getTimelineFocusItems(currentWeek: number, limit = defaultFocusLimit): Promise<TimelineItemView[]> {
+  return selectFocusItems(await getTimelineItems(), currentWeek, limit);
 }
 
 export async function getTimelineBirthItems(): Promise<TimelineItemView[]> {

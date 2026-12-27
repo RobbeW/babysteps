@@ -415,7 +415,7 @@ function TipChecklist({
       {items.length === 0 ? (
         <div className="rounded-md border bg-card p-4 text-sm text-muted-foreground">{emptyText}</div>
       ) : (
-        <div className="motion-list space-y-4">
+        <div className="space-y-4">
           {groupByCategory(items, "Basis").map((group) => (
             <ChecklistCategory key={group.key} title={group.title} count={group.items.length}>
               {group.items.map((item) => (
