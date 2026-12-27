@@ -2,7 +2,6 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/app/shell/AppShell";
 import { ProfileGate } from "@/app/ProfileGate";
 import { OnboardingScreen } from "@/features/onboarding/OnboardingScreen";
-import { MonthPlannerScreen } from "@/features/month/MonthPlannerScreen";
 import { PlannerScreen } from "@/features/planner/PlannerScreen";
 import { SettingsScreen } from "@/features/settings/SettingsScreen";
 import { TimelineScreen } from "@/features/timeline/TimelineScreen";
@@ -22,10 +21,11 @@ export function App() {
           <Route path="/tijdlijn" element={<TimelineScreen />} />
           <Route path="/lijsten" element={<ListsScreen />} />
           <Route path="/tips" element={<TipsScreen />} />
-          <Route path="/maand" element={<MonthPlannerScreen />} />
+          <Route path="/maand" element={<Navigate to="/planner" replace />} />
           <Route path="/instellingen" element={<SettingsScreen />} />
         </Route>
       </Route>
+      <Route path="*" element={<Navigate to="/vandaag" replace />} />
     </Routes>
   );
 }

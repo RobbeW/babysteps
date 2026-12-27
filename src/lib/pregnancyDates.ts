@@ -15,6 +15,7 @@ export type PregnancyProgress = {
   days_until_due_date: number;
   is_before_pregnancy: boolean;
   is_postpartum: boolean;
+  birth_date?: string | null;
 };
 
 function pad(value: number) {
@@ -126,12 +127,25 @@ export function formatLocalDate(date: string): string {
 }
 
 export function planningWeek(progress: PregnancyProgress | null | undefined): number | null {
-  return progress && !progress.is_before_pregnancy && !progress.is_postpartum ? progress.current_week : null;
+  return progress && !progress.is_before_pregnancy && !progress.is_postpartum && !progress.birth_date ? progress.current_week : null;
+}
+
+// Past the due date or with a saved birth date. Before the calculated start nothing changes.
+export function isBirthPhase(progress: PregnancyProgress | null | undefined): boolean {
+  return !!progress && !progress.is_before_pregnancy && (progress.is_postpartum || !!progress.birth_date);
+}
+
+export function canAddBirthDate(progress: PregnancyProgress | null | undefined): boolean {
+  return !!progress && !progress.is_before_pregnancy && !progress.birth_date && (progress.current_week >= 37 || progress.is_postpartum);
 }
 
 export function pregnancyProgressLabel(progress: PregnancyProgress): string {
   if (progress.is_before_pregnancy) {
     return "Je planning begint later.";
+  }
+
+  if (progress.birth_date) {
+    return `Geboren op ${formatLocalDate(progress.birth_date)}`;
   }
 
   if (progress.is_postpartum) {

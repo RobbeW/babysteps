@@ -115,12 +115,12 @@ function TimelineTaskCard({
                 <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm text-xs text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
                   <ChevronDown className="h-4 w-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
                   <span>{presentation.timingLabel}</span>
-                  {item.priority === "hoog" && <Flag className="h-4 w-4 shrink-0 text-primary" aria-label="Hoge prioriteit" role="img" />}
+                  {presentation.priority === "hoog" && <Flag className="h-4 w-4 shrink-0 text-primary" aria-label="Hoge prioriteit" role="img" />}
                 </summary>
                 <div className="space-y-2 pb-1 pt-2 text-sm text-muted-foreground">
-                  {(hasCategory || item.priority) && (
+                  {(hasCategory || presentation.priority) && (
                     <p className="text-xs">
-                      {[hasCategory ? presentation.categoryLabel : null, item.priority ? priorityLabels[item.priority] : null].filter(Boolean).join(" · ")}
+                      {[hasCategory ? presentation.categoryLabel : null, presentation.priority ? priorityLabels[presentation.priority] : null].filter(Boolean).join(" · ")}
                     </p>
                   )}
                   {item.category === "medisch" && <p>Plan of bevestig dit met je zorgverlener.</p>}

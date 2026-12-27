@@ -3,6 +3,7 @@ import { useRepositoryRefresh } from "@/db/useRepositoryRefresh";
 import { useMemo, useRef, useState } from "react";
 import { BookmarkCheck, ChevronDown, ExternalLink, Search, Star } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
+import { BackLink } from "@/app/shell/BackLink";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -116,6 +117,7 @@ export function TipsScreen() {
   return (
     <RepositorySection source={source} title="Tips">
       <header className="space-y-1">
+        <BackLink to="/vandaag" label="Vandaag" />
         <h1 className="text-2xl font-semibold tracking-normal">Tips</h1>
         <p className="text-sm text-foreground">{filteredItems.length === 1 ? "1 tip gevonden" : `${filteredItems.length} tips gevonden`}</p>
       </header>

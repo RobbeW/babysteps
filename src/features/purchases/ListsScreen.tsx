@@ -1,6 +1,6 @@
 import { RepositorySection } from "@/components/RepositorySection";
 import { useRepositoryRefresh } from "@/db/useRepositoryRefresh";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Baby,
   BriefcaseMedical,
@@ -13,7 +13,7 @@ import {
   ShoppingBag,
   type LucideIcon
 } from "lucide-react";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useOutletContext, useSearchParams } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,6 +57,13 @@ type ProgressStats = {
   percentage: number;
 };
 
+const listTabs: Record<string, string> = {
+  aankopen: "purchases",
+  bevallingstas: "hospital-bag",
+  verzorgingstas: "care-bag",
+  geboorteplan: "birth-plan"
+};
+
 async function readLists() {
   const [nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers] =
     await Promise.all([
@@ -93,6 +100,36 @@ export function ListsScreen() {
   }, [setStored]);
   const source = useRepositoryRefresh(readLists, applyLists);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  // Back and forward restore their own scroll position; a first load still jumps.
+  const [isReturn] = useState(() => navigationType === "POP" && location.key !== "default");
+  const [fallbackTab] = useState(() => (hasFailedAnswer ? "birth-plan" : "purchases"));
+  const requested = searchParams.get("vraag");
+  const question = birthPlanItems.some((item) => item.id === requested) ? requested : null;
+  const tab = question ? "birth-plan" : listTabs[searchParams.get("lijst") ?? ""] ?? fallbackTab;
+  const revealed = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (isReturn || !question || !source.hasData || revealed.current === question) return;
+    const frame = requestAnimationFrame(() => {
+      const field = document.getElementById(`${question}-answer`);
+      if (!field) return;
+      revealed.current = question;
+      field.scrollIntoView({ block: "center", behavior: "instant" });
+      field.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isReturn, question, source.hasData]);
+
+  function selectTab(value: string) {
+    const next = new URLSearchParams(searchParams);
+    next.set("lijst", Object.keys(listTabs).find((key) => listTabs[key] === value) ?? "aankopen");
+    next.delete("vraag");
+    setSearchParams(next, { replace: true });
+  }
+
   async function togglePurchaseItem(itemId: string, bought: boolean) {
     await source.save(() => setPurchaseItemBought(itemId, bought));
   }
@@ -113,7 +150,7 @@ export function ListsScreen() {
         <p className="text-sm text-foreground">Aankopen, tassen en geboorteplan.</p>
       </header>
 
-      <Tabs defaultValue={hasFailedAnswer ? "birth-plan" : "purchases"} className="space-y-4">
+      <Tabs value={tab} onValueChange={selectTab} className="space-y-4">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 text-foreground">
           <SummaryCard value="purchases" icon={ShoppingBag} title="Aankopen" stats={purchaseStats} label="gekocht" />
           <SummaryCard value="hospital-bag" icon={BriefcaseMedical} title="Bevallingstas" stats={hospitalStats} label="klaar" />

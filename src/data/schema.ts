@@ -150,6 +150,7 @@ export const pregnancyProfileSchema = z.object({
   dating_method: z.enum(["last_menstrual_period", "due_date"]),
   last_menstrual_period: z.string().nullable(),
   due_date: z.string().nullable(),
+  birth_date: z.string().nullable().optional(),
   pregnancy_start_date: z.string().nullable(),
   current_week: z.number().int().min(0).max(50).nullable(),
   preferred_language: z.literal("nl"),

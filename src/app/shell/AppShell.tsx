@@ -1,6 +1,6 @@
 import { CalendarDays, CheckSquare, Home } from "lucide-react";
-import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import { NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { useBirthPlanAnswers } from "@/features/purchases/useBirthPlanAnswers";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,51 @@ export function AppShell() {
   const birthPlan = useBirthPlanAnswers();
   const main = useRef<HTMLElement>(null);
   const keyboardLink = useRef<HTMLAnchorElement | null>(null);
+
+  const navigationType = useNavigationType();
+  const positions = useRef(new Map<string, number>());
+  const current = useRef({ key: location.key, pathname: location.pathname });
+
+  useEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    const remember = () => positions.current.set(current.current.key, window.scrollY);
+    window.addEventListener("scroll", remember, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", remember);
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const changed = current.current.pathname !== location.pathname;
+    current.current = { key: location.key, pathname: location.pathname };
+    if (!changed) return;
+    if (navigationType !== "POP") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    // Restore only once the async content is there, unless the user moves first.
+    const container = main.current;
+    const top = positions.current.get(location.key) ?? 0;
+    if (!container) return;
+    const observer = new MutationObserver(restore);
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
+    function stop() {
+      observer.disconnect();
+      inputs.forEach((name) => window.removeEventListener(name, stop));
+    }
+    function restore() {
+      if (container?.querySelector('[aria-busy="true"]')) return;
+      stop();
+      window.scrollTo({ top, behavior: "instant" });
+    }
+    observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy"] });
+    inputs.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    restore();
+    return stop;
+  }, [location.key, location.pathname, navigationType]);
 
   function rememberLink(event: MouseEvent<HTMLDivElement>) {
     const link = (event.target as Element).closest("a");
@@ -38,7 +83,7 @@ export function AppShell() {
       if (!heading || heading.closest('[aria-busy="true"]')) return;
       observer.disconnect();
       heading.tabIndex = -1;
-      heading.focus();
+      heading.focus({ preventScroll: true });
     }
     observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy"] });
     focusHeading();

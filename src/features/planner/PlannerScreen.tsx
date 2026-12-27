@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   getProfileProgress,
+  getTimelineBirthItems,
+  getTimelineEarlierOpenItems,
   getTimelineCompletedItems,
   getTimelineFocusItems,
   getTimelineMonthPlan,
@@ -17,14 +19,15 @@ import {
 import { CompletedTimelinePanel } from "@/features/timeline/CompletedTimelinePanel";
 import { MonthList } from "@/features/month/MonthCard";
 import { TimelineTaskList } from "@/features/timeline/TimelineTaskList";
-import { planningWeek, pregnancyProgressLabel, type PregnancyProgress } from "@/lib/pregnancyDates";
+import { isBirthPhase, planningWeek, pregnancyProgressLabel, type PregnancyProgress } from "@/lib/pregnancyDates";
 
 async function readPlanner() {
   const nextProfile = await getProfileProgress();
   const currentWeek = planningWeek(nextProfile);
+  const birthPhase = isBirthPhase(nextProfile);
   const [currentItems, futureItems, completedTimelineItems, monthPlan] = await Promise.all([
-    currentWeek === null ? [] : getTimelineFocusItems(currentWeek, 8),
-    currentWeek === null ? [] : getTimelineUpcomingItems(currentWeek, 6, 12),
+    birthPhase ? getTimelineBirthItems() : currentWeek === null ? [] : getTimelineFocusItems(currentWeek, 8),
+    birthPhase ? getTimelineEarlierOpenItems() : currentWeek === null ? [] : getTimelineUpcomingItems(currentWeek, 6, 12),
     getTimelineCompletedItems(8),
     getTimelineMonthPlan()
   ]);
@@ -52,6 +55,7 @@ export function PlannerScreen() {
   }
 
   const currentWeek = planningWeek(profile);
+  const birthPhase = isBirthPhase(profile);
   const monthList = <MonthList months={months} onToggle={toggleTask} currentWeek={currentWeek} />;
 
   return (
@@ -59,7 +63,7 @@ export function PlannerScreen() {
       <header className="space-y-1">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-2xl font-semibold tracking-normal">
-            {currentWeek !== null ? `Week ${currentWeek}` : "Je planning"}
+            {currentWeek !== null ? `Week ${currentWeek}` : birthPhase && profile?.birth_date ? "Na de geboorte" : "Je planning"}
           </h1>
           <Button asChild variant="outline" className="min-h-11">
             <Link to="/tijdlijn">Alle taken</Link>
@@ -70,11 +74,11 @@ export function PlannerScreen() {
         </p>
       </header>
 
-      {currentWeek === null ? monthList : (
+      {currentWeek === null && !birthPhase ? monthList : (
         <Tabs defaultValue="week" className="space-y-3">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="week">Nu</TabsTrigger>
-            <TabsTrigger value="next">Binnenkort</TabsTrigger>
+            <TabsTrigger value="next">{birthPhase ? "Nog open" : "Binnenkort"}</TabsTrigger>
             <TabsTrigger value="month">Maand</TabsTrigger>
           </TabsList>
 
@@ -83,7 +87,7 @@ export function PlannerScreen() {
               items={focusItems}
               onToggle={toggleTask}
               currentWeek={currentWeek}
-              emptyText="Er zijn nu geen open taken voor deze week."
+              emptyText={birthPhase ? "Er zijn geen open taken rond de geboorte." : "Er zijn nu geen open taken voor deze week."}
             />
           </TabsContent>
 
@@ -92,7 +96,7 @@ export function PlannerScreen() {
               items={upcomingItems}
               onToggle={toggleTask}
               currentWeek={currentWeek}
-              emptyText="Er zijn geen taken voor de komende weken."
+              emptyText={birthPhase ? "Er zijn geen eerdere taken meer open." : "Er zijn geen taken voor de komende weken."}
             />
           </TabsContent>
 

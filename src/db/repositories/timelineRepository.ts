@@ -30,6 +30,14 @@ export type TimelineMonthGroup = {
 };
 
 const defaultFocusLimit = 8;
+const birthWeek = 40;
+
+// Only relevant when a care provider suggests it, so never pushed as a task for now.
+export const conditionalTaskIds = new Set(["timeline-41-vruchtwaterpunctie-enkel-indien-nodig"]);
+
+export function isBirthTask(item: TimelineItem): boolean {
+  return item.pregnancy_week !== null && item.pregnancy_week >= birthWeek;
+}
 
 function defaultTimelineState(itemId: string): TimelineState {
   return {
@@ -158,13 +166,24 @@ export async function getTimelineItemsForWeekRange(startWeek: number, endWeek: n
 
 export async function getTimelineFocusItems(currentWeek: number, limit = defaultFocusLimit): Promise<TimelineItemView[]> {
   const items = (await getTimelineItems()).filter(
-    (item) => !item.hidden && !item.completed && item.pregnancy_week !== null
+    (item) => !item.hidden && !item.completed && item.pregnancy_week !== null && !conditionalTaskIds.has(item.id)
   );
-  const dueItems = items.filter((item) => item.pregnancy_week !== null && item.pregnancy_week <= currentWeek);
-  const upcomingItems = items.filter((item) => item.pregnancy_week !== null && item.pregnancy_week > currentWeek);
-  const focusItems = dueItems.length > 0 ? dueItems : upcomingItems;
+  // Birth tasks wait as long as anything else qualifies.
+  const otherItems = items.filter((item) => !isBirthTask(item));
+  const candidates = otherItems.length > 0 ? otherItems : items;
+  const dueItems = candidates.filter((item) => item.pregnancy_week !== null && item.pregnancy_week <= currentWeek);
+  const focusItems = dueItems.length > 0 ? dueItems : candidates;
 
   return sortFocusItems(focusItems, currentWeek).slice(0, limit);
+}
+
+export async function getTimelineBirthItems(): Promise<TimelineItemView[]> {
+  const items = await getTimelineItems();
+  return sortTimelineItems(items.filter((item) => !item.hidden && !item.completed && isBirthTask(item)));
+}
+
+export async function getTimelineEarlierOpenItems(): Promise<TimelineItemView[]> {
+  return getTimelineItemsForWeekRange(0, birthWeek - 1);
 }
 
 export async function getTimelineUpcomingItems(

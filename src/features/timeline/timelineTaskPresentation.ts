@@ -1,4 +1,4 @@
-import type { TimelineItemView } from "@/db/repositories";
+import { conditionalTaskIds, isBirthTask, type TimelineItemView } from "@/db/repositories";
 
 const tipReferencePattern = /\s*\(?\s*zie\s+lijst\s+tips\s+nr\.?\s*(\d+)\s*\)?/i;
 
@@ -94,7 +94,16 @@ export function getTimelineTaskPresentation(
     }
   }
 
+  if (isBirthTask(item)) {
+    timingLabel = "Rond de geboorte";
+  }
+  const isConditional = conditionalTaskIds.has(item.id);
+  if (isConditional) {
+    timingLabel = "Alleen als je zorgverlener dit voorstelt";
+  }
+
   return {
+    priority: isConditional ? null : item.priority,
     title: cleanTaskTitle(item.title),
     categoryLabel,
     timingLabel,

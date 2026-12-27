@@ -8,6 +8,7 @@ import type { PregnancyProfile } from "@/data/schema";
 import { saveProfile } from "@/db/repositories";
 import {
   calculatePregnancyProgress,
+  differenceInCalendarDays,
   formatLocalDate,
   pregnancyProgressLabel,
   todayIsoDate,
@@ -15,8 +16,8 @@ import {
 } from "@/lib/pregnancyDates";
 
 type Props =
-  | { profile: PregnancyProfile; onContinue?: never }
-  | { profile?: never; onContinue: () => void };
+  | { profile: PregnancyProfile; onContinue?: never; onSaved?: () => void }
+  | { profile?: never; onContinue: () => void; onSaved?: never };
 
 function dateProgress(method: PregnancyDatingMethod, date: string, today: string) {
   if (!date) return null;
@@ -28,10 +29,11 @@ function dateProgress(method: PregnancyDatingMethod, date: string, today: string
   }
 }
 
-export function PregnancyDateForm({ profile, onContinue }: Props) {
+export function PregnancyDateForm({ profile, onContinue, onSaved }: Props) {
   const [method, setMethod] = useState<PregnancyDatingMethod>(profile?.dating_method ?? "last_menstrual_period");
   const [date, setDate] = useState(profile?.[profile.dating_method] ?? "");
   const [fieldError, setFieldError] = useState("");
+  const [confirming, setConfirming] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const revision = useRef(0);
   const input = useRef<HTMLInputElement>(null);
@@ -46,6 +48,7 @@ export function PregnancyDateForm({ profile, onContinue }: Props) {
     revision.current += 1;
     setDate(value);
     setFieldError("");
+    setConfirming(false);
     // Editing stays available, but a second write must wait for the first one.
     setSaveState((state) => state === "saving" ? state : "idle");
   }
@@ -65,6 +68,14 @@ export function PregnancyDateForm({ profile, onContinue }: Props) {
         : input.current?.validity.badInput || date ? "Vul een geldige datum in." : "Vul een datum in.";
       setFieldError(error);
       input.current?.focus();
+      return;
+    }
+
+    // Unusual dates ask for one confirmation and are never blocked.
+    const unusual = preview.days_until_due_date < -42
+      || differenceInCalendarDays(today, preview.pregnancy_start_date) > 42;
+    if (unusual && !confirming) {
+      setConfirming(true);
       return;
     }
 
@@ -89,7 +100,9 @@ export function PregnancyDateForm({ profile, onContinue }: Props) {
       return;
     }
     setSaveState("saved");
+    setConfirming(false);
     onContinue?.();
+    onSaved?.();
   }
 
   const id = (profile ? "settings-" : "") + (isPeriod ? "last-menstrual-period" : "due-date");
@@ -140,13 +153,16 @@ export function PregnancyDateForm({ profile, onContinue }: Props) {
       )}
 
       <div className="space-y-2">
+        <p role="status" className="text-sm font-medium empty:hidden">
+          {confirming && preview && `Klopt deze datum? Je uitgerekende datum wordt ${formatLocalDate(preview.due_date)}.`}
+        </p>
         <p role="status" className={saveState === "failed" ? "text-sm text-destructive" : "text-sm"}>
           {saveState === "saving" && "Bezig met bewaren…"}
           {saveState === "failed" && "Je datum is niet bewaard. Probeer het opnieuw."}
           {saveState === "saved" && !onContinue && "Datum bewaard."}
         </p>
         <Button type="submit" className={onContinue ? "w-full" : undefined} disabled={saveState === "saving"}>
-          {onContinue ? "Bewaar en ga verder" : "Bewaar datum"}
+          {confirming ? "Ja, bewaar deze datum" : onContinue ? "Bewaar en ga verder" : "Bewaar datum"}
         </Button>
       </div>
     </form>
