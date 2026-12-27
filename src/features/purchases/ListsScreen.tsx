@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Copy,
-  FileText,
   Gift,
   Lightbulb,
   ShoppingBag,
@@ -22,6 +21,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   getBirthPlanAnswerMap,
+  getProfileProgress,
   getPurchaseItems,
   getPurchasePhases,
   getPurchaseProgress,
@@ -36,6 +36,7 @@ import {
 } from "@/db/repositories";
 import { formatTipGroupTitle, formatWorkbookSentence, getRelatedTipNumber } from "@/features/timeline/timelineTaskPresentation";
 import type { AnswerStatus, BirthPlanSession } from "./useBirthPlanAnswers";
+import { isBirthPhase, type PregnancyProgress } from "@/lib/pregnancyDates";
 import { cn } from "@/lib/utils";
 
 const purchaseTopics = new Map(getTipGroups().map((group) => [group.group_nr, group]));
@@ -65,7 +66,7 @@ const listTabs: Record<string, string> = {
 };
 
 async function readLists() {
-  const [nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers] =
+  const [nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers, nextProfile] =
     await Promise.all([
       getPurchaseItems(),
       getPurchaseProgress(),
@@ -73,9 +74,10 @@ async function readLists() {
       getTipItemsByModule("care_bag"),
       getTipItemsByModule("birth_plan"),
       getTipItemsByModule("freebies_discounts"),
-      getBirthPlanAnswerMap()
+      getBirthPlanAnswerMap(),
+      getProfileProgress()
     ]);
-  return { nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers };
+  return { nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers, nextProfile };
 }
 
 export function ListsScreen() {
@@ -85,7 +87,8 @@ export function ListsScreen() {
   const [careBagItems, setCareBagItems] = useState<TipItemView[]>([]);
   const [birthPlanItems, setBirthPlanItems] = useState<TipItemView[]>([]);
   const [freebieItems, setFreebieItems] = useState<TipItemView[]>([]);
-  const { answers: birthPlanAnswers, setStored, statuses, updateAnswer } = useOutletContext<BirthPlanSession>();
+  const [profile, setProfile] = useState<PregnancyProgress | null>(null);
+  const { answers: birthPlanAnswers, lastSaved, setStored, statuses, updateAnswer } = useOutletContext<BirthPlanSession>();
   const hasFailedAnswer = Object.values(statuses).includes("failed");
   const phases = getPurchasePhases();
 
@@ -97,6 +100,7 @@ export function ListsScreen() {
     setBirthPlanItems(data.nextBirthPlan);
     setFreebieItems(data.nextFreebies);
     setStored(data.nextAnswers);
+    setProfile(data.nextProfile);
   }, [setStored]);
   const source = useRepositoryRefresh(readLists, applyLists);
 
@@ -152,10 +156,10 @@ export function ListsScreen() {
 
       <Tabs value={tab} onValueChange={selectTab} className="space-y-4">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 text-foreground">
-          <SummaryCard value="purchases" icon={ShoppingBag} title="Aankopen" stats={purchaseStats} label="gekocht" />
-          <SummaryCard value="hospital-bag" icon={BriefcaseMedical} title="Bevallingstas" stats={hospitalStats} label="klaar" />
-          <SummaryCard value="care-bag" icon={Baby} title="Verzorgingstas" stats={careStats} label="klaar" />
-          <SummaryCard value="birth-plan" icon={FileText} title="Geboorteplan" stats={birthPlanStats} label="ingevuld" />
+          <SummaryCard value="purchases" title="Aankopen" stats={purchaseStats} label="gekocht" />
+          <SummaryCard value="hospital-bag" title="Bevallingstas" stats={hospitalStats} label="klaar" />
+          <SummaryCard value="care-bag" title="Verzorgingstas" stats={careStats} label="klaar" />
+          <SummaryCard value="birth-plan" title="Geboorteplan" stats={birthPlanStats} label="ingevuld" />
         </TabsList>
 
         <TabsContent value="purchases" className="space-y-4">
@@ -163,6 +167,7 @@ export function ListsScreen() {
             items={purchaseItems}
             phases={phases}
             progress={purchaseProgress}
+            profile={profile}
             freebieItems={freebieItems}
             onToggle={togglePurchaseItem}
           />
@@ -195,6 +200,7 @@ export function ListsScreen() {
             stats={birthPlanStats}
             onChangeAnswer={updateAnswer}
             statuses={statuses}
+            lastSaved={lastSaved}
           />
         </TabsContent>
       </Tabs>
@@ -204,13 +210,11 @@ export function ListsScreen() {
 
 function SummaryCard({
   value,
-  icon: Icon,
   title,
   stats,
   label
 }: {
   value: string;
-  icon: LucideIcon;
   title: string;
   stats: ProgressStats;
   label: string;
@@ -218,16 +222,13 @@ function SummaryCard({
   return (
     <TabsTrigger
       value={value}
-      className="h-auto min-h-[5.25rem] w-full flex-col items-start justify-between gap-1 whitespace-normal rounded-md border bg-card p-2 text-left text-sm text-card-foreground data-[state=active]:bg-background group"
+      className="h-auto min-h-11 w-full flex-wrap content-center justify-between gap-x-1 whitespace-normal rounded-md border bg-card px-2 py-1 text-left text-card-foreground data-[state=active]:bg-background"
     >
-      <span className="flex w-full min-w-0 items-center gap-1">
-        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <span className="min-w-0 [overflow-wrap:anywhere] text-[13px] font-medium leading-5">{title}</span>
-      </span>
-      <span className="mt-2 text-lg font-semibold">
+      <span className="min-w-0 [overflow-wrap:anywhere] text-[13px] font-medium leading-5">{title}</span>
+      <span className="text-sm font-semibold leading-5">
         {stats.completed}/{stats.total || 0}
+        <span className="sr-only"> {label}</span>
       </span>
-      <span className="text-xs text-muted-foreground group-data-[state=active]:text-foreground">{label}</span>
     </TabsTrigger>
   );
 }
@@ -236,12 +237,14 @@ function PurchasePlanner({
   items,
   phases,
   progress,
+  profile,
   freebieItems,
   onToggle
 }: {
   items: PurchaseItemView[];
   phases: ReturnType<typeof getPurchasePhases>;
   progress: PurchaseProgress | null;
+  profile: PregnancyProgress | null;
   freebieItems: TipItemView[];
   onToggle: (itemId: string, bought: boolean) => Promise<void>;
 }) {
@@ -252,7 +255,13 @@ function PurchasePlanner({
       items: visibleItems.filter((item) => item.phase_code === phase.code)
     }))
     .filter((phaseGroup) => phaseGroup.items.length > 0);
-  const openPhaseValues = phasesWithItems.map(({ phase }) => phase.code);
+  // Phase codes from the workbook: A before, B during, C after the pregnancy. Chosen once per visit.
+  const [defaultPhases] = useState(() => {
+    const stage = !profile ? null : isBirthPhase(profile) ? "C" : profile.is_before_pregnancy ? "A" : "B";
+    const match = phasesWithItems.find(({ phase }) => phase.code === stage)
+      ?? phasesWithItems.find((group) => group.items.some((item) => !item.bought));
+    return match ? [match.phase.code] : [];
+  });
 
   return (
     <>
@@ -272,30 +281,11 @@ function PurchasePlanner({
         </CardHeader>
         <CardContent className="space-y-3">
           <Progress aria-label="Gekochte artikelen" value={progress?.completion_percentage ?? 0} />
-          {freebieItems.length > 0 ? (
-            <div className="rounded-md border bg-background p-3">
-              <div className="flex items-start gap-3">
-                <Gift className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <div className="font-medium">Gratis babyspullen en kortingen</div>
-                  <div className="mt-1 text-sm text-foreground">
-                    {freebieItems.length === 1 ? "1 kooptip" : `${freebieItems.length} kooptips`}
-                  </div>
-                  <Button asChild variant="ghost" size="sm" className="mt-2 px-2">
-                    <Link to="/tips?groep=7">
-                      <Gift className="h-4 w-4" aria-hidden="true" />
-                      Kooptips openen
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ) : null}
         </CardContent>
       </Card>
 
       {visibleItems.length === 0 && <p>Er zijn geen aankopen.</p>}
-      <Accordion key={openPhaseValues.join("|")} type="multiple" defaultValue={openPhaseValues} className="space-y-3">
+      <Accordion type="multiple" defaultValue={defaultPhases} className="space-y-3">
         {phasesWithItems.map(({ phase, items: phaseItems }) => (
           <AccordionItem key={phase.id} value={phase.code} className="rounded-md border bg-card px-3">
             <AccordionTrigger>
@@ -318,6 +308,16 @@ function PurchasePlanner({
           </AccordionItem>
         ))}
       </Accordion>
+
+      {freebieItems.length > 0 && (
+        <Link
+          to="/tips?groep=7"
+          className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <Gift className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          Gratis babyspullen en kortingen
+        </Link>
+      )}
     </>
   );
 }
@@ -342,7 +342,7 @@ function PurchaseChecklistItem({
           onCheckedChange={(checked) => void onToggle(item.id, checked === true)}
         />
         <div className="min-w-0 flex-1 space-y-2">
-          <div className={cn("font-medium leading-5 text-foreground", item.bought && "line-through")}>
+          <div className={cn("font-medium leading-5 text-foreground [overflow-wrap:anywhere]", item.bought && "line-through")}>
             {formatWorkbookSentence(item.title)}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -469,13 +469,15 @@ function BirthPlanBuilder({
   answers,
   stats,
   onChangeAnswer,
-  statuses
+  statuses,
+  lastSaved
 }: {
   items: TipItemView[];
   answers: BirthPlanAnswerMap;
   stats: ProgressStats;
   onChangeAnswer: (questionId: string, answer: string) => void;
   statuses: Record<string, AnswerStatus>;
+  lastSaved: string | null;
 }) {
   const repeated = useMemo(() => repeatedTitles(items), [items]);
   const groupedItems = useMemo(
@@ -606,6 +608,7 @@ function BirthPlanBuilder({
                       onChangeAnswer(id, answer);
                     }}
                     status={statuses[item.id]}
+                    showSaved={lastSaved === item.id}
                   />
                 ))}
               </AccordionContent>
@@ -622,13 +625,15 @@ function BirthPlanQuestion({
   stage,
   answer,
   onChangeAnswer,
-  status
+  status,
+  showSaved
 }: {
   item: TipItemView;
   stage?: string;
   answer: string;
   onChangeAnswer: (questionId: string, answer: string) => void;
   status?: AnswerStatus;
+  showSaved: boolean;
 }) {
   const question = formatWorkbookSentence(item.title);
   const textareaId = `${item.id}-answer`;
@@ -659,7 +664,7 @@ function BirthPlanQuestion({
       />
       <p id={statusId} role="status" className={cn("text-sm", status === "failed" && "text-destructive")}>
         {status === "saving" && "Bezig met bewaren…"}
-        {status === "saved" && (answer.trim() ? "Antwoord bewaard op dit toestel." : "Antwoord verwijderd.")}
+        {status === "saved" && showSaved && (answer.trim() ? "Antwoord bewaard." : "Antwoord verwijderd.")}
         {status === "failed" && "Je antwoord is niet bewaard."}
       </p>
       {status === "failed" && (

@@ -8,6 +8,7 @@ export function useBirthPlanAnswers() {
   const [stored, setStored] = useState<BirthPlanAnswerMap>({});
   const [drafts, setDrafts] = useState<BirthPlanAnswerMap>({});
   const [statuses, setStatuses] = useState<Record<string, AnswerStatus>>({});
+  const [lastSaved, setLastSaved] = useState<string | null>(null);
   const pending = useRef(new Map<string, { answer: string }>());
   const hasUnsavedAnswers = Object.values(statuses).some((status) => status !== "saved");
 
@@ -36,6 +37,7 @@ export function useBirthPlanAnswers() {
       if (pending.current.get(id) === edit) {
         pending.current.delete(id);
         setStatuses((current) => ({ ...current, [id]: status }));
+        if (status === "saved") setLastSaved(id);
         return;
       }
       edit = pending.current.get(id);
@@ -51,7 +53,7 @@ export function useBirthPlanAnswers() {
     if (!writing) void saveLatest(id);
   }
 
-  return { answers, setStored, statuses, updateAnswer };
+  return { answers, lastSaved, setStored, statuses, updateAnswer };
 }
 
 

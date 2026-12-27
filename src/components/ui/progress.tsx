@@ -5,7 +5,7 @@ const Progress = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
   ({ className, value = 0, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-secondary", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full border border-secondary bg-secondary/20", className)}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}

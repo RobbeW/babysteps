@@ -152,7 +152,7 @@ export function TodayScreen() {
           <h2 className="text-lg font-semibold leading-tight">Een taak voor nu</h2>
           {focusItems.length > 0 && !heldTask ? (
             <span className="shrink-0 text-sm">
-              {Math.min(focusTaskIndex + 1, focusItems.length)} van {focusItems.length}
+              Suggestie {Math.min(focusTaskIndex + 1, focusItems.length)} van {focusItems.length}
             </span>
           ) : null}
         </div>

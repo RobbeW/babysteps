@@ -87,6 +87,7 @@ export function PlannerScreen() {
               items={focusItems}
               onToggle={toggleTask}
               currentWeek={currentWeek}
+              groupByWeek={!birthPhase}
               emptyText={birthPhase ? "Er zijn geen open taken rond de geboorte." : "Er zijn nu geen open taken voor deze week."}
             />
           </TabsContent>

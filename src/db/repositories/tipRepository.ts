@@ -64,18 +64,22 @@ export async function getTipProgress(module?: TipItem["app_module"]): Promise<Ti
   };
 }
 
-function dayKey(date: string): number {
-  return date.split("-").reduce((total, part) => total + Number(part), 0);
+// Days since the epoch, so consecutive dates step through the whole pool.
+function dayNumber(date: string): number {
+  const [year, month, day] = date.split("-").map(Number);
+  return Date.UTC(year, month - 1, day) / 86_400_000;
 }
 
 export async function getTipOfDay(date: string): Promise<TipItemView | null> {
-  const items = (await getTipItems()).filter((item) => dailyTipModules.has(item.app_module));
+  const items = (await getTipItems()).filter(
+    (item) => dailyTipModules.has(item.app_module) && item.resource_type !== "korting" && item.resource_type !== "link"
+  );
   if (items.length === 0) {
     return null;
   }
 
   const sortedItems = [...items].sort((a, b) => a.source_row - b.source_row || a.id.localeCompare(b.id));
-  return sortedItems[dayKey(date) % sortedItems.length];
+  return sortedItems[dayNumber(date) % sortedItems.length];
 }
 
 export async function getContextualTips(limit = 4): Promise<TipItemView[]> {

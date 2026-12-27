@@ -24,6 +24,33 @@ const abbreviations: Array<[RegExp, string]> = [
   [/\bkind en gezin\b/gi, "Kind en Gezin"]
 ];
 
+export type NotePart = string | { href: string; label: string };
+
+const noteLinkPattern = /https?:\/\/[^\s)"]+|\bkidslife\.be\b/g;
+
+function noteLink(url: string): NotePart {
+  if (!url.startsWith("http")) return { href: `https://${url}`, label: url };
+  return { href: url, label: linkLabel(url) };
+}
+
+export function linkLabel(url: string): string {
+  try {
+    return `Bekijk op ${new URL(url).hostname.replace(/^www\./, "")}`;
+  } catch {
+    return url;
+  }
+}
+
+// URLs are set aside while the sentence is tidied, so the href stays exactly as written.
+function formatNote(note: string): NotePart[] {
+  const urls: string[] = [];
+  const masked = note.replace(noteLinkPattern, (url) => `§${urls.push(url) - 1}§`);
+  return cleanTaskTitle(masked)
+    .split(/§(\d+)§/)
+    .map((part, index) => (index % 2 ? noteLink(urls[Number(part)]) : part))
+    .filter((part) => part !== "");
+}
+
 export function formatWorkbookSentence(text: string): string {
   let cleaned = text.replace(/\s+/g, " ").trim().replace(/\s+:/g, ":");
 
@@ -76,9 +103,9 @@ export function getTimelineTaskPresentation(
   const relatedTipNumber = getRelatedTipNumber(item.title);
   const categoryLabel = categoryLabels[item.category] ?? cleanTaskTitle(item.category);
   const tipTitle = options?.relatedTipTitle ? formatTipGroupTitle(options.relatedTipTitle) : null;
-  const sourceNote = item.info_note ? cleanTaskTitle(item.info_note) : null;
+  const noteParts: NotePart[] = item.info_note ? formatNote(item.info_note) : [];
   const preparationNote = preparationNoteForTask(item);
-  const notes = [sourceNote, preparationNote].filter((note): note is string => Boolean(note));
+  if (preparationNote) noteParts.push(noteParts.length > 0 ? ` ${preparationNote}` : preparationNote);
 
   let timingLabel = item.pregnancy_week === null ? "Niet aan een week gekoppeld" : `Rond week ${item.pregnancy_week}`;
   if (item.pregnancy_week !== null && currentWeek !== null) {
@@ -109,6 +136,6 @@ export function getTimelineTaskPresentation(
     timingLabel,
     tipTitle,
     relatedTipNumber,
-    note: notes.length > 0 ? notes.join(" ") : null
+    noteParts
   };
 }

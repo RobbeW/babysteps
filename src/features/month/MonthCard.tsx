@@ -77,11 +77,6 @@ function MonthCard({
           {month.total === 1 ? `${month.completed} van 1 taak afgevinkt` : `${month.completed} van ${month.total} taken afgevinkt`}
         </p>
         {openCount > previewLimit && (
-          <p className="text-sm text-muted-foreground">
-            Je ziet {visibleItems.length} van de {openCount} open taken.
-          </p>
-        )}
-        {openCount > previewLimit && (
           <Button
             type="button"
             variant="outline"
@@ -90,7 +85,7 @@ function MonthCard({
             aria-controls={listId}
             onClick={() => setExpanded((value) => !value)}
           >
-            {expanded ? "Toon minder" : `Toon alle ${openCount} taken`}
+            {expanded ? "Toon minder" : openCount - previewLimit === 1 ? "Toon nog 1 taak" : `Toon nog ${openCount - previewLimit} taken`}
           </Button>
         )}
         <div id={listId}>

@@ -4,11 +4,12 @@ import { useMemo, useRef, useState } from "react";
 import { BookmarkCheck, ChevronDown, ExternalLink, Search, Star } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { BackLink } from "@/app/shell/BackLink";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getTipGroups, getTipItems, setTipFavorite, type TipItemView } from "@/db/repositories";
-import { formatTipGroupTitle, formatWorkbookSentence } from "@/features/timeline/timelineTaskPresentation";
+import { formatTipGroupTitle, formatWorkbookSentence, linkLabel } from "@/features/timeline/timelineTaskPresentation";
 import { cn } from "@/lib/utils";
 
 export function TipsScreen() {
@@ -21,6 +22,7 @@ export function TipsScreen() {
   const favoritesFilter = useRef<HTMLButtonElement>(null);
   const stars = useRef(new Map<string, HTMLButtonElement>());
   const [expandedTipIds, setExpandedTipIds] = useState<Set<string>>(new Set());
+  const [openTopics, setOpenTopics] = useState<string[]>([]);
   const [searchParams, setSearchParams] = useSearchParams();
   const groups = getTipGroups().filter((group) => items.some((item) => item.group_nr === group.group_nr));
   const selectedGroup = Number(searchParams.get("groep")) || null;
@@ -29,6 +31,7 @@ export function TipsScreen() {
   const favoriteCount = items.filter((item) => item.favorite).length;
 
   const source = useRepositoryRefresh(getTipItems, setItems);
+  const browsing = !query.trim() && !selectedGroup && !favoritesOnly;
 
   function toggleExpanded(itemId: string) {
     setExpandedTipIds((currentIds) => {
@@ -80,7 +83,7 @@ export function TipsScreen() {
     }
 
     return scopedItems.filter((item) =>
-      [item.title, item.body, item.category, formatTipGroupTitle(item.group_title), item.group_title, item.cleaned_text, item.url]
+      [item.title, item.body, item.category, formatTipGroupTitle(item.group_title), item.group_title, item.cleaned_text, item.url, item.resource_type]
         .filter(Boolean)
         .join(" ")
         .toLocaleLowerCase("nl-BE")
@@ -107,11 +110,28 @@ export function TipsScreen() {
   function emptyMessage() {
     if (!items.length) return "Er zijn nog geen tips beschikbaar.";
     if (!scopedItems.length) {
-      return favoritesOnly ? "Je hebt nog geen favoriete tips." : "Er zijn nog geen tips over dit onderwerp.";
+      return favoritesOnly ? "Je hebt nog geen favorieten. Kies het sterretje bij een tip." : "Er zijn nog geen tips over dit onderwerp.";
     }
     if (favoritesOnly) return "Geen van je favoriete tips past bij je zoekopdracht.";
     if (selectedGroup) return "Geen tips gevonden binnen dit onderwerp.";
     return "Geen tips gevonden voor je zoekopdracht.";
+  }
+
+  function tipCard(item: TipItemView, inTopic: boolean) {
+    return (
+      <TipCard
+        key={item.id}
+        item={item}
+        inTopic={inTopic}
+        expanded={expandedTipIds.has(item.id)}
+        starRef={(element) => {
+          if (element) stars.current.set(item.id, element);
+          else stars.current.delete(item.id);
+        }}
+        onToggleExpanded={() => toggleExpanded(item.id)}
+        onToggleFavorite={(keyboard) => void toggleFavorite(item.id, !item.favorite, keyboard)}
+      />
+    );
   }
 
   return (
@@ -119,7 +139,9 @@ export function TipsScreen() {
       <header className="space-y-1">
         <BackLink to="/vandaag" label="Vandaag" />
         <h1 className="text-2xl font-semibold tracking-normal">Tips</h1>
-        <p className="text-sm text-foreground">{filteredItems.length === 1 ? "1 tip gevonden" : `${filteredItems.length} tips gevonden`}</p>
+        {filteredItems.length > 0 && (
+          <p className="text-sm text-foreground">{filteredItems.length === 1 ? "1 tip gevonden" : `${filteredItems.length} tips gevonden`}</p>
+        )}
       </header>
 
       <div className="relative">
@@ -146,41 +168,43 @@ export function TipsScreen() {
         </Button>
       </div>
 
-      <div className="space-y-2">
-        <Button
-          ref={topicsTrigger}
-          type="button"
-          variant="outline"
-          className="min-h-11 w-full justify-between whitespace-normal text-left focus-visible:ring-2 focus-visible:ring-ring"
-          aria-expanded={topicsOpen}
-          aria-controls="tip-topics"
-          onClick={() => setTopicsOpen((open) => !open)}
-        >
-          <span className="min-w-0 [overflow-wrap:anywhere]">
-            Onderwerpen{!topicsOpen && selectedTopic ? ` · ${formatTipGroupTitle(selectedTopic.title)}` : ""}
-          </span>
-          <ChevronDown className={cn("h-4 w-4 shrink-0", topicsOpen && "rotate-180")} aria-hidden="true" />
-        </Button>
-        <div id="tip-topics" hidden={!topicsOpen} className={topicsOpen ? "tip-filters flex flex-wrap gap-2" : "hidden"}>
-          {groups.map((group) => (
-            <Button
-              key={group.id}
-              type="button"
-              aria-pressed={selectedGroup === group.group_nr && !favoritesOnly}
-              variant={selectedGroup === group.group_nr && !favoritesOnly ? "default" : "outline"}
-              size="sm"
-              className="min-h-11 max-w-full justify-start whitespace-normal px-2 text-left [overflow-wrap:anywhere]"
-              onClick={(event) => {
-                selectGroup(group.group_nr);
-                setTopicsOpen(false);
-                if (event.detail === 0) topicsTrigger.current?.focus();
-              }}
-            >
-              {formatTipGroupTitle(group.title)}
-            </Button>
-          ))}
+      {groups.length > 0 && !browsing && (
+        <div className="space-y-2">
+          <Button
+            ref={topicsTrigger}
+            type="button"
+            variant="outline"
+            className="min-h-11 w-full justify-between whitespace-normal text-left focus-visible:ring-2 focus-visible:ring-ring"
+            aria-expanded={topicsOpen}
+            aria-controls="tip-topics"
+            onClick={() => setTopicsOpen((open) => !open)}
+          >
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              Onderwerpen{!topicsOpen && selectedTopic ? ` · ${formatTipGroupTitle(selectedTopic.title)}` : ""}
+            </span>
+            <ChevronDown className={cn("h-4 w-4 shrink-0", topicsOpen && "rotate-180")} aria-hidden="true" />
+          </Button>
+          <div id="tip-topics" hidden={!topicsOpen} className={topicsOpen ? "tip-filters flex flex-wrap gap-2" : "hidden"}>
+            {groups.map((group) => (
+              <Button
+                key={group.id}
+                type="button"
+                aria-pressed={selectedGroup === group.group_nr && !favoritesOnly}
+                variant={selectedGroup === group.group_nr && !favoritesOnly ? "default" : "outline"}
+                size="sm"
+                className="min-h-11 max-w-full justify-start whitespace-normal px-2 text-left [overflow-wrap:anywhere]"
+                onClick={(event) => {
+                  selectGroup(group.group_nr);
+                  setTopicsOpen(false);
+                  if (event.detail === 0) topicsTrigger.current?.focus();
+                }}
+              >
+                {formatTipGroupTitle(group.title)}
+              </Button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {filteredItems.length === 0 ? (
         <Card>
@@ -206,21 +230,30 @@ export function TipsScreen() {
             </div>
           </CardContent>
         </Card>
+      ) : browsing ? (
+        <Accordion type="multiple" value={openTopics} onValueChange={setOpenTopics} className="space-y-3">
+          {groups.map((group) => {
+            const groupItems = filteredItems.filter((item) => item.group_nr === group.group_nr);
+            return (
+              <AccordionItem key={group.id} value={group.id} className="rounded-md border bg-card px-3">
+                <AccordionTrigger className="gap-2">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
+                    {formatTipGroupTitle(group.title)}
+                    <span className="ml-2 text-xs font-normal text-muted-foreground">
+                      {groupItems.length === 1 ? "1 tip" : `${groupItems.length} tips`}
+                    </span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-3">
+                  {groupItems.map((item) => tipCard(item, true))}
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
       ) : (
         <div className="motion-list space-y-3">
-          {filteredItems.map((item) => (
-            <TipCard
-              key={item.id}
-              item={item}
-              expanded={expandedTipIds.has(item.id)}
-              starRef={(element) => {
-                if (element) stars.current.set(item.id, element);
-                else stars.current.delete(item.id);
-              }}
-              onToggleExpanded={() => toggleExpanded(item.id)}
-              onToggleFavorite={(keyboard) => void toggleFavorite(item.id, !item.favorite, keyboard)}
-            />
-          ))}
+          {filteredItems.map((item) => tipCard(item, !!selectedTopic))}
         </div>
       )}
     </RepositorySection>
@@ -229,12 +262,14 @@ export function TipsScreen() {
 
 function TipCard({
   item,
+  inTopic,
   expanded,
   starRef,
   onToggleExpanded,
   onToggleFavorite
 }: {
   item: TipItemView;
+  inTopic: boolean;
   expanded: boolean;
   starRef: (element: HTMLButtonElement | null) => void;
   onToggleExpanded: () => void;
@@ -245,11 +280,11 @@ function TipCard({
   const groupTitle = formatTipGroupTitle(item.group_title);
   const hasDetails = Boolean(body || item.url);
   const isExpanded = hasDetails && expanded;
-  const topic = groupTitle.toLocaleLowerCase("nl-BE") === "algemeen" ? null : groupTitle;
+  const topic = inTopic || groupTitle.toLocaleLowerCase("nl-BE") === "algemeen" ? null : groupTitle;
   const metadata = [item.category, item.resource_type]
     .filter((value): value is string => Boolean(value))
     .map(formatTipText)
-    .filter((value) => !/^(algemeen|link)$/i.test(value));
+    .filter((value) => !/^(algemeen|link)$/i.test(value) && !(inTopic && /^vraag$/i.test(value)));
   const titleContent = (
     <span className="block min-w-0 flex-1">
       <span className="block whitespace-normal break-words text-sm font-medium leading-6 text-foreground">
@@ -301,7 +336,7 @@ function TipCard({
               <Button asChild variant="outline" size="sm" className="max-w-full justify-start">
                 <a href={item.url} target="_blank" rel="noreferrer">
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  <span className="min-w-0 break-all text-left">{item.url}</span>
+                  <span className="min-w-0 break-all text-left">{linkLabel(item.url)}</span>
                 </a>
               </Button>
             ) : null}
