@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { getProfile } from "@/db/repositories";
 
-type ProfileGateStatus = "loading" | "ready" | "missing";
+type ProfileGateStatus = "loading" | "ready" | "missing" | "failed";
 
 export function ProfileGate() {
   const [status, setStatus] = useState<ProfileGateStatus>("loading");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
 
     async function loadProfile() {
-      const profile = await getProfile();
-      if (isMounted) {
-        setStatus(profile ? "ready" : "missing");
+      try {
+        const profile = await getProfile();
+        if (isMounted) setStatus(profile ? "ready" : "missing");
+      } catch {
+        if (isMounted) setStatus("failed");
       }
     }
 
@@ -22,12 +26,30 @@ export function ProfileGate() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [attempt]);
+
+  if (status === "failed") {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4">
+        <h1 className="text-xl font-semibold" role="alert">Je planning kon niet worden geladen.</h1>
+        <Button
+          variant="outline"
+          className="min-h-11 self-start"
+          onClick={() => {
+            setStatus("loading");
+            setAttempt((value) => value + 1);
+          }}
+        >
+          Probeer opnieuw
+        </Button>
+      </main>
+    );
+  }
 
   if (status === "loading") {
     return (
-      <main className="motion-page mx-auto flex min-h-dvh w-full max-w-md items-center px-4 text-sm text-muted-foreground">
-        babysteps wordt geladen...
+      <main aria-busy="true" className="mx-auto flex min-h-dvh w-full max-w-md items-center px-4 text-sm">
+        <span role="status">Je planning wordt geladen…</span>
       </main>
     );
   }

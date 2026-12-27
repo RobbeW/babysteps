@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { RepositorySection } from "@/components/RepositorySection";
+import { useRepositoryRefresh } from "@/db/useRepositoryRefresh";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Baby,
   BriefcaseMedical,
@@ -11,9 +13,8 @@ import {
   ShoppingBag,
   type LucideIcon
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -24,8 +25,8 @@ import {
   getPurchaseItems,
   getPurchasePhases,
   getPurchaseProgress,
+  getTipGroups,
   getTipItemsByModule,
-  saveBirthPlanAnswer,
   setPurchaseItemBought,
   setTipItemCompleted,
   type BirthPlanAnswerMap,
@@ -34,7 +35,15 @@ import {
   type TipItemView
 } from "@/db/repositories";
 import { formatTipGroupTitle, formatWorkbookSentence, getRelatedTipNumber } from "@/features/timeline/timelineTaskPresentation";
+import type { AnswerStatus, BirthPlanSession } from "./useBirthPlanAnswers";
 import { cn } from "@/lib/utils";
+
+const purchaseTopics = new Map(getTipGroups().map((group) => [group.group_nr, group]));
+const birthPlanStageTitles: Record<string, string> = {
+  "voor bevalling": "Voor de bevalling",
+  bevalling: "Tijdens de bevalling",
+  "na bevalling": "Na de bevalling"
+};
 
 type CategoryGroup<T> = {
   key: string;
@@ -48,6 +57,20 @@ type ProgressStats = {
   percentage: number;
 };
 
+async function readLists() {
+  const [nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers] =
+    await Promise.all([
+      getPurchaseItems(),
+      getPurchaseProgress(),
+      getTipItemsByModule("hospital_bag"),
+      getTipItemsByModule("care_bag"),
+      getTipItemsByModule("birth_plan"),
+      getTipItemsByModule("freebies_discounts"),
+      getBirthPlanAnswerMap()
+    ]);
+  return { nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers };
+}
+
 export function ListsScreen() {
   const [purchaseItems, setPurchaseItems] = useState<PurchaseItemView[]>([]);
   const [purchaseProgress, setPurchaseProgress] = useState<PurchaseProgress | null>(null);
@@ -55,73 +78,28 @@ export function ListsScreen() {
   const [careBagItems, setCareBagItems] = useState<TipItemView[]>([]);
   const [birthPlanItems, setBirthPlanItems] = useState<TipItemView[]>([]);
   const [freebieItems, setFreebieItems] = useState<TipItemView[]>([]);
-  const [birthPlanAnswers, setBirthPlanAnswers] = useState<BirthPlanAnswerMap>({});
-  const [copyConfirmed, setCopyConfirmed] = useState(false);
+  const { answers: birthPlanAnswers, setStored, statuses, updateAnswer } = useOutletContext<BirthPlanSession>();
+  const hasFailedAnswer = Object.values(statuses).includes("failed");
   const phases = getPurchasePhases();
 
-  async function loadLists() {
-    const [nextPurchaseItems, nextPurchaseProgress, nextHospitalBag, nextCareBag, nextBirthPlan, nextFreebies, nextAnswers] =
-      await Promise.all([
-        getPurchaseItems(),
-        getPurchaseProgress(),
-        getTipItemsByModule("hospital_bag"),
-        getTipItemsByModule("care_bag"),
-        getTipItemsByModule("birth_plan"),
-        getTipItemsByModule("freebies_discounts"),
-        getBirthPlanAnswerMap()
-      ]);
-
-    setPurchaseItems(nextPurchaseItems);
-    setPurchaseProgress(nextPurchaseProgress);
-    setHospitalBagItems(nextHospitalBag);
-    setCareBagItems(nextCareBag);
-    setBirthPlanItems(nextBirthPlan);
-    setFreebieItems(nextFreebies);
-    setBirthPlanAnswers(nextAnswers);
-  }
+  const applyLists = useCallback((data: Awaited<ReturnType<typeof readLists>>) => {
+    setPurchaseItems(data.nextPurchaseItems);
+    setPurchaseProgress(data.nextPurchaseProgress);
+    setHospitalBagItems(data.nextHospitalBag);
+    setCareBagItems(data.nextCareBag);
+    setBirthPlanItems(data.nextBirthPlan);
+    setFreebieItems(data.nextFreebies);
+    setStored(data.nextAnswers);
+  }, [setStored]);
+  const source = useRepositoryRefresh(readLists, applyLists);
 
   async function togglePurchaseItem(itemId: string, bought: boolean) {
-    await setPurchaseItemBought(itemId, bought);
-    await loadLists();
+    await source.save(() => setPurchaseItemBought(itemId, bought));
   }
 
   async function toggleChecklistItem(itemId: string, completed: boolean) {
-    await setTipItemCompleted(itemId, completed);
-    await loadLists();
+    await source.save(() => setTipItemCompleted(itemId, completed));
   }
-
-  function updateBirthPlanAnswer(questionId: string, answer: string) {
-    setBirthPlanAnswers((currentAnswers) => ({ ...currentAnswers, [questionId]: answer }));
-  }
-
-  async function persistBirthPlanAnswer(questionId: string, answer: string) {
-    await saveBirthPlanAnswer(questionId, answer);
-  }
-
-  const birthPlanText = useMemo(
-    () =>
-      birthPlanItems
-        .map((item) => {
-          const answer = birthPlanAnswers[item.id]?.trim();
-          return `${formatWorkbookSentence(item.title)}\n${answer || ""}`;
-        })
-        .join("\n\n"),
-    [birthPlanAnswers, birthPlanItems]
-  );
-
-  async function copyBirthPlan() {
-    if (!navigator.clipboard || birthPlanText.trim().length === 0) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(birthPlanText);
-    setCopyConfirmed(true);
-    window.setTimeout(() => setCopyConfirmed(false), 1800);
-  }
-
-  useEffect(() => {
-    void loadLists();
-  }, []);
 
   const purchaseStats = progressFromNumbers(purchaseProgress?.bought ?? 0, purchaseProgress?.total ?? 0);
   const hospitalStats = progressFromTips(hospitalBagItems);
@@ -129,18 +107,17 @@ export function ListsScreen() {
   const birthPlanStats = progressFromAnswers(birthPlanItems, birthPlanAnswers);
 
   return (
-    <section className="motion-stagger space-y-4">
+    <RepositorySection source={source} title="Lijsten">
       <header className="space-y-1">
-        <Badge>Lijsten</Badge>
-        <h1 className="text-2xl font-semibold tracking-normal">Praktisch klaarzetten</h1>
-        <p className="text-sm text-muted-foreground">Aankopen, tassen en geboorteplan.</p>
+        <h1 className="text-2xl font-semibold tracking-normal">Lijsten</h1>
+        <p className="text-sm text-foreground">Aankopen, tassen en geboorteplan.</p>
       </header>
 
-      <Tabs defaultValue="purchases" className="space-y-4">
+      <Tabs defaultValue={hasFailedAnswer ? "birth-plan" : "purchases"} className="space-y-4">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 text-foreground">
           <SummaryCard value="purchases" icon={ShoppingBag} title="Aankopen" stats={purchaseStats} label="gekocht" />
-          <SummaryCard value="hospital-bag" icon={BriefcaseMedical} title="Vluchtkoffer" stats={hospitalStats} label="klaar" />
-          <SummaryCard value="care-bag" icon={Baby} title="Verzorging" stats={careStats} label="klaar" />
+          <SummaryCard value="hospital-bag" icon={BriefcaseMedical} title="Bevallingstas" stats={hospitalStats} label="klaar" />
+          <SummaryCard value="care-bag" icon={Baby} title="Verzorgingstas" stats={careStats} label="klaar" />
           <SummaryCard value="birth-plan" icon={FileText} title="Geboorteplan" stats={birthPlanStats} label="ingevuld" />
         </TabsList>
 
@@ -157,9 +134,9 @@ export function ListsScreen() {
         <TabsContent value="hospital-bag" className="space-y-4">
           <TipChecklist
             icon={BriefcaseMedical}
-            title="Vluchtkoffer"
+            title="Bevallingstas"
             items={hospitalBagItems}
-            emptyText="Nog geen items voor de vluchtkoffer."
+            emptyText="Nog geen items voor de bevallingstas."
             onToggle={toggleChecklistItem}
           />
         </TabsContent>
@@ -179,14 +156,12 @@ export function ListsScreen() {
             items={birthPlanItems}
             answers={birthPlanAnswers}
             stats={birthPlanStats}
-            copied={copyConfirmed}
-            onCopy={copyBirthPlan}
-            onChangeAnswer={updateBirthPlanAnswer}
-            onSaveAnswer={persistBirthPlanAnswer}
+            onChangeAnswer={updateAnswer}
+            statuses={statuses}
           />
         </TabsContent>
       </Tabs>
-    </section>
+    </RepositorySection>
   );
 }
 
@@ -206,16 +181,16 @@ function SummaryCard({
   return (
     <TabsTrigger
       value={value}
-      className="h-auto min-h-[5.25rem] w-full flex-col items-start justify-between gap-1 whitespace-normal rounded-md border bg-card p-3 text-left text-sm text-card-foreground shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out data-[state=active]:border-primary data-[state=active]:bg-card data-[state=active]:shadow-sm"
+      className="h-auto min-h-[5.25rem] w-full flex-col items-start justify-between gap-1 whitespace-normal rounded-md border bg-card p-2 text-left text-sm text-card-foreground data-[state=active]:bg-background group"
     >
-      <span className="flex w-full min-w-0 items-center gap-2">
+      <span className="flex w-full min-w-0 items-center gap-1">
         <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <span className="min-w-0 whitespace-nowrap text-[13px] font-medium leading-5">{title}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere] text-[13px] font-medium leading-5">{title}</span>
       </span>
       <span className="mt-2 text-lg font-semibold">
         {stats.completed}/{stats.total || 0}
       </span>
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className="text-xs text-muted-foreground group-data-[state=active]:text-foreground">{label}</span>
     </TabsTrigger>
   );
 }
@@ -250,22 +225,24 @@ function PurchasePlanner({
             <div>
               <CardTitle>Aankopen</CardTitle>
               <CardDescription>
-                {progress?.bought ?? 0} van {progress?.total ?? "..."} aangeduid.
+                {progress?.total == null
+                  ? `${progress?.bought ?? 0} van … gekocht`
+                  : `${progress.bought} van ${progress.total} gekocht`}
               </CardDescription>
             </div>
             <ShoppingBag className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Progress value={progress?.completion_percentage ?? 0} />
+          <Progress aria-label="Gekochte artikelen" value={progress?.completion_percentage ?? 0} />
           {freebieItems.length > 0 ? (
             <div className="rounded-md border bg-background p-3">
               <div className="flex items-start gap-3">
                 <Gift className="mt-0.5 h-4 w-4 text-primary" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
                   <div className="font-medium">Gratis babyspullen en kortingen</div>
-                  <div className="mt-1 text-sm text-muted-foreground">
-                    {freebieItems.length} kooptips uit je workbook.
+                  <div className="mt-1 text-sm text-foreground">
+                    {freebieItems.length === 1 ? "1 kooptip" : `${freebieItems.length} kooptips`}
                   </div>
                   <Button asChild variant="ghost" size="sm" className="mt-2 px-2">
                     <Link to="/tips?groep=7">
@@ -280,18 +257,21 @@ function PurchasePlanner({
         </CardContent>
       </Card>
 
+      {visibleItems.length === 0 && <p>Er zijn geen aankopen.</p>}
       <Accordion key={openPhaseValues.join("|")} type="multiple" defaultValue={openPhaseValues} className="space-y-3">
         {phasesWithItems.map(({ phase, items: phaseItems }) => (
           <AccordionItem key={phase.id} value={phase.code} className="rounded-md border bg-card px-3">
-            <AccordionTrigger className="hover:no-underline">
+            <AccordionTrigger>
               <span>
                 {formatTipGroupTitle(phase.title)}
-                <span className="ml-2 text-xs font-normal text-muted-foreground">{phaseItems.length} items</span>
+                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                  {phaseItems.length === 1 ? "1 item" : `${phaseItems.length} items`}
+                </span>
               </span>
             </AccordionTrigger>
             <AccordionContent className="space-y-4">
               {groupByCategory(phaseItems, "Basis").map((group) => (
-                <ChecklistCategory key={group.key} title={group.title} count={group.items.length}>
+                <ChecklistCategory key={group.key} title={group.title} count={group.items.length} heading="h4">
                   {group.items.map((item) => (
                     <PurchaseChecklistItem key={item.id} item={item} onToggle={onToggle} />
                   ))}
@@ -313,6 +293,7 @@ function PurchaseChecklistItem({
   onToggle: (itemId: string, bought: boolean) => Promise<void>;
 }) {
   const relatedTipNumber = item.notes ? getRelatedTipNumber(item.notes) : null;
+  const topic = relatedTipNumber ? purchaseTopics.get(relatedTipNumber) : null;
 
   return (
     <article className="rounded-md border bg-background p-3 text-sm transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out">
@@ -320,30 +301,42 @@ function PurchaseChecklistItem({
         <Checkbox
           id={item.id}
           checked={item.bought}
-          aria-label={`${formatWorkbookSentence(item.title)} aanduiden als gekocht`}
+          aria-label={formatWorkbookSentence(item.title)}
           onCheckedChange={(checked) => void onToggle(item.id, checked === true)}
         />
         <div className="min-w-0 flex-1 space-y-2">
-          <div className={cn("font-medium leading-5 text-foreground", item.bought && "text-muted-foreground line-through")}>
+          <div className={cn("font-medium leading-5 text-foreground", item.bought && "line-through")}>
             {formatWorkbookSentence(item.title)}
           </div>
           <div className="flex flex-wrap gap-2">
-            {item.quantity ? <Badge variant="outline">{item.quantity} stuks</Badge> : null}
-            {relatedTipNumber ? (
-              <Button asChild variant="ghost" size="sm" className="min-h-8 px-2">
+            {item.quantity != null ? (
+              <span className="text-sm">{item.quantity === 1 ? "1 stuk" : `${item.quantity} stuks`}</span>
+            ) : null}
+            {topic && topic.item_ids.length > 0 ? (
+              <Button asChild variant="ghost" size="sm" className="max-w-full px-2 text-left">
                 <Link to={`/tips?groep=${relatedTipNumber}`}>
                   <Lightbulb className="h-4 w-4" aria-hidden="true" />
-                  Tips nr. {relatedTipNumber}
+                  Bekijk tips over {formatTipGroupTitle(topic.title).toLocaleLowerCase("nl-BE")}
                 </Link>
               </Button>
-            ) : item.notes ? (
-              <Badge variant="secondary">{formatWorkbookSentence(item.notes)}</Badge>
+            ) : item.notes && !relatedTipNumber ? (
+              <span className="text-sm [overflow-wrap:anywhere]">{formatWorkbookSentence(item.notes)}</span>
             ) : null}
           </div>
         </div>
       </div>
     </article>
   );
+}
+
+function repeatedTitles(items: TipItemView[]) {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const item of items) {
+    if (seen.has(item.title)) repeated.add(item.title);
+    seen.add(item.title);
+  }
+  return repeated;
 }
 
 function TipChecklist({
@@ -360,6 +353,7 @@ function TipChecklist({
   onToggle: (itemId: string, completed: boolean) => Promise<void>;
 }) {
   const stats = progressFromTips(items);
+  const repeated = repeatedTitles(items);
 
   return (
     <>
@@ -376,7 +370,7 @@ function TipChecklist({
           </div>
         </CardHeader>
         <CardContent>
-          <Progress value={stats.percentage} />
+          <Progress aria-label={`Afgevinkt in ${title}`} value={stats.percentage} />
         </CardContent>
       </Card>
 
@@ -387,7 +381,12 @@ function TipChecklist({
           {groupByCategory(items, "Basis").map((group) => (
             <ChecklistCategory key={group.key} title={group.title} count={group.items.length}>
               {group.items.map((item) => (
-                <TipChecklistItem key={item.id} item={item} onToggle={onToggle} />
+                <TipChecklistItem
+                  key={item.id}
+                  item={item}
+                  category={repeated.has(item.title) ? group.title : undefined}
+                  onToggle={onToggle}
+                />
               ))}
             </ChecklistCategory>
           ))}
@@ -399,9 +398,11 @@ function TipChecklist({
 
 function TipChecklistItem({
   item,
+  category,
   onToggle
 }: {
   item: TipItemView;
+  category?: string;
   onToggle: (itemId: string, completed: boolean) => Promise<void>;
 }) {
   const presentation = getTipChecklistPresentation(item);
@@ -412,14 +413,14 @@ function TipChecklistItem({
         <Checkbox
           id={item.id}
           checked={item.completed}
-          aria-label={`${presentation.title} aanduiden als klaar`}
+          aria-label={category ? `${presentation.title}, ${category}` : presentation.title}
           onCheckedChange={(checked) => void onToggle(item.id, checked === true)}
         />
         <div className="min-w-0 flex-1 space-y-1">
-          <div className={cn("font-medium leading-5 text-foreground", item.completed && "text-muted-foreground line-through")}>
+          <div className={cn("font-medium leading-5 text-foreground", item.completed && "line-through")}>
             {presentation.title}
           </div>
-          {presentation.body ? <p className="text-sm leading-5 text-muted-foreground">{presentation.body}</p> : null}
+          {presentation.body ? <p className="text-sm leading-5 text-foreground">{presentation.body}</p> : null}
         </div>
       </div>
     </article>
@@ -430,20 +431,71 @@ function BirthPlanBuilder({
   items,
   answers,
   stats,
-  copied,
-  onCopy,
   onChangeAnswer,
-  onSaveAnswer
+  statuses
 }: {
   items: TipItemView[];
   answers: BirthPlanAnswerMap;
   stats: ProgressStats;
-  copied: boolean;
-  onCopy: () => Promise<void>;
   onChangeAnswer: (questionId: string, answer: string) => void;
-  onSaveAnswer: (questionId: string, answer: string) => Promise<void>;
+  statuses: Record<string, AnswerStatus>;
 }) {
-  const groupedItems = groupByCategory(items, "Algemeen");
+  const repeated = useMemo(() => repeatedTitles(items), [items]);
+  const groupedItems = useMemo(
+    () => groupByCategory(items, "Algemeen").map((group) => ({
+      ...group,
+      title: birthPlanStageTitles[group.key] ?? group.title
+    })),
+    [items]
+  );
+  const [copyResult, setCopyResult] = useState<{ status: "success" | "failed"; text: string } | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const request = useRef(0);
+  const timer = useRef<number | undefined>(undefined);
+  const birthPlanText = useMemo(
+    () =>
+        groupedItems
+          .map((group) => [
+            group.title,
+            ...group.items.map((item) => {
+              const answer = answers[item.id]?.trim();
+              return `${formatWorkbookSentence(item.title)}\n${answer || ""}`;
+            })
+          ].join("\n\n"))
+        .join("\n\n"),
+    [answers, groupedItems]
+  );
+  const copyStatus = copyResult?.text === birthPlanText ? copyResult.status : null;
+
+  useLayoutEffect(() => {
+    return () => {
+      request.current += 1;
+      window.clearTimeout(timer.current);
+    };
+  }, [birthPlanText]);
+
+  function resetCopy() {
+    request.current += 1;
+    window.clearTimeout(timer.current);
+    setConfirmed(false);
+    setCopyResult(null);
+  }
+
+  async function copyBirthPlan() {
+    if (!birthPlanText.trim()) return;
+    resetCopy();
+    const currentRequest = request.current;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(birthPlanText);
+      if (request.current !== currentRequest) return;
+      setCopyResult({ status: "success", text: birthPlanText });
+      setConfirmed(true);
+      timer.current = window.setTimeout(() => setConfirmed(false), 1800);
+    } catch {
+      if (request.current === currentRequest) setCopyResult({ status: "failed", text: birthPlanText });
+    }
+  }
 
   return (
     <>
@@ -453,18 +505,36 @@ function BirthPlanBuilder({
             <div>
               <CardTitle>Geboorteplan</CardTitle>
               <CardDescription>
-                {stats.completed} van {stats.total} vragen ingevuld.
+                {stats.total === 1
+                  ? `${stats.completed} van 1 vraag ingevuld.`
+                  : `${stats.completed} van ${stats.total} vragen ingevuld.`}
               </CardDescription>
             </div>
             <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          <Progress value={stats.percentage} />
-          <Button type="button" variant="outline" className="w-full" onClick={() => void onCopy()}>
-            {copied ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-            {copied ? "Gekopieerd" : "Geboorteplan kopiëren"}
+          <Progress aria-label="Ingevulde vragen in het geboorteplan" value={stats.percentage} />
+          <Button type="button" variant="outline" className="w-full" disabled={!items.length} onClick={() => void copyBirthPlan()}>
+            {confirmed && copyStatus === "success" ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+            {confirmed && copyStatus === "success" ? "Gekopieerd" : stats.completed === 0 ? "Kopieer de vragen" : "Kopieer mijn geboorteplan"}
           </Button>
+          <p className="text-sm text-muted-foreground">Je kopieert alle vragen en je antwoorden.</p>
+          <p role="status" className="text-sm">
+            {copyStatus === "success" && "Geboorteplan gekopieerd."}
+            {copyStatus === "failed" && "Kopiëren lukt niet. Selecteer de tekst en kopieer die zelf."}
+          </p>
+          {copyStatus === "failed" && (
+            <label className="block space-y-2 text-sm">
+              <span>Tekst om te kopiëren</span>
+              <textarea
+                readOnly
+                value={birthPlanText}
+                rows={6}
+                className="w-full resize-y rounded-md border border-primary bg-background px-3 py-2 text-base focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+              />
+            </label>
+          )}
         </CardContent>
       </Card>
 
@@ -479,10 +549,12 @@ function BirthPlanBuilder({
         >
           {groupedItems.map((group) => (
             <AccordionItem key={group.key} value={group.key} className="rounded-md border bg-card px-3">
-              <AccordionTrigger className="hover:no-underline">
+              <AccordionTrigger>
                 <span>
                   {group.title}
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">{group.items.length} vragen</span>
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">
+                    {group.items.length === 1 ? "1 vraag" : `${group.items.length} vragen`}
+                  </span>
                 </span>
               </AccordionTrigger>
               <AccordionContent className="space-y-3">
@@ -490,9 +562,13 @@ function BirthPlanBuilder({
                   <BirthPlanQuestion
                     key={item.id}
                     item={item}
+                    stage={repeated.has(item.title) ? group.title : undefined}
                     answer={answers[item.id] ?? ""}
-                    onChangeAnswer={onChangeAnswer}
-                    onSaveAnswer={onSaveAnswer}
+                    onChangeAnswer={(id, answer) => {
+                      resetCopy();
+                      onChangeAnswer(id, answer);
+                    }}
+                    status={statuses[item.id]}
                   />
                 ))}
               </AccordionContent>
@@ -506,41 +582,83 @@ function BirthPlanBuilder({
 
 function BirthPlanQuestion({
   item,
+  stage,
   answer,
   onChangeAnswer,
-  onSaveAnswer
+  status
 }: {
   item: TipItemView;
+  stage?: string;
   answer: string;
   onChangeAnswer: (questionId: string, answer: string) => void;
-  onSaveAnswer: (questionId: string, answer: string) => Promise<void>;
+  status?: AnswerStatus;
 }) {
+  const question = formatWorkbookSentence(item.title);
   const textareaId = `${item.id}-answer`;
+  const statusId = `${textareaId}-status`;
+  const field = useRef<HTMLTextAreaElement>(null);
+  const retry = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (status === "failed" && document.activeElement === field.current) {
+      retry.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [status]);
 
   return (
     <div className="rounded-md border bg-background p-3">
       <label htmlFor={textareaId} className="block text-sm font-medium leading-5">
-        {formatWorkbookSentence(item.title)}
+        {question}
       </label>
       <textarea
+        ref={field}
         id={textareaId}
+        aria-label={stage ? `${question} ${stage}` : undefined}
+        aria-describedby={statusId}
         value={answer}
         rows={3}
-        className="mt-3 min-h-24 w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm leading-5 outline-none transition-[border-color,box-shadow] duration-200 ease-out placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-        placeholder="Jouw voorkeuren..."
+        className="mt-3 min-h-24 w-full resize-y rounded-md border border-primary bg-background px-3 py-2 text-base leading-6 outline-none transition-[border-color,box-shadow] duration-200 ease-out placeholder:text-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
         onChange={(event) => onChangeAnswer(item.id, event.target.value)}
-        onBlur={(event) => void onSaveAnswer(item.id, event.target.value)}
       />
+      <p id={statusId} role="status" className={cn("text-sm", status === "failed" && "text-destructive")}>
+        {status === "saving" && "Bezig met bewaren…"}
+        {status === "saved" && (answer.trim() ? "Antwoord bewaard op dit toestel." : "Antwoord verwijderd.")}
+        {status === "failed" && "Je antwoord is niet bewaard."}
+      </p>
+      {status === "failed" && (
+        <Button
+          type="button"
+          variant="outline"
+          ref={retry}
+          className="mt-2 min-h-11"
+          onClick={() => {
+            field.current?.focus({ preventScroll: true });
+            onChangeAnswer(item.id, answer);
+          }}
+        >
+          Opnieuw bewaren
+        </Button>
+      )}
     </div>
   );
 }
 
-function ChecklistCategory({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+function ChecklistCategory({
+  title,
+  count,
+  children,
+  heading: Heading = "h3"
+}: {
+  title: string;
+  count: number;
+  children: React.ReactNode;
+  heading?: "h3" | "h4";
+}) {
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold tracking-normal">{title}</h3>
-        <Badge variant="outline">{count}</Badge>
+        <Heading className="text-sm font-semibold tracking-normal">{title}</Heading>
+        <span className="text-sm">{count}</span>
       </div>
       <div className="space-y-2">{children}</div>
     </section>
@@ -574,7 +692,7 @@ function getTipChecklistPresentation(item: TipItemView): { title: string; body: 
   let body = item.body;
   const pipeParts = item.cleaned_text.split("|").map((part) => part.trim()).filter(Boolean);
 
-  if (pipeParts.length >= 2) {
+  if (pipeParts.length >= 2 && normalizeChecklistText(pipeParts[0]) !== normalizeChecklistText(item.category ?? "")) {
     title = pipeParts[0];
     body = pipeParts.slice(1).join(" | ");
   }

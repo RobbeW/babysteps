@@ -88,7 +88,7 @@ export const tipItemSchema = sourceReferenceSchema.extend({
   original_text: z.string().min(1),
   cleaned_text: z.string().min(1),
   resource_type: z.string().nullable(),
-  url: z.string().url().nullable(),
+  url: z.url().nullable(),
   tags: z.array(z.string()),
   favorite: z.boolean(),
   resource_ids: z.array(z.string())
@@ -97,7 +97,7 @@ export const tipItemSchema = sourceReferenceSchema.extend({
 export const resourceLinkSchema = sourceReferenceSchema.extend({
   id: z.string().min(1),
   label: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   domain: z.string().min(1),
   category: z.string().nullable(),
   verified_at: z.string().nullable()
@@ -105,7 +105,7 @@ export const resourceLinkSchema = sourceReferenceSchema.extend({
 
 const seedMetadataSchema = z.object({
   schema_version: z.literal(seedSchemaVersion),
-  generated_at: z.string().datetime(),
+  generated_at: z.iso.datetime(),
   source_workbook: z.string().min(1)
 });
 
@@ -154,33 +154,33 @@ export const pregnancyProfileSchema = z.object({
   current_week: z.number().int().min(0).max(50).nullable(),
   preferred_language: z.literal("nl"),
   couple_mode_enabled: z.boolean(),
-  created_at: z.string().datetime(),
-  updated_at: z.string().datetime()
+  created_at: z.iso.datetime(),
+  updated_at: z.iso.datetime()
 });
 
 export const timelineStateSchema = z.object({
   item_id: z.string().min(1),
   completed: z.boolean(),
-  completed_at: z.string().datetime().nullable(),
+  completed_at: z.iso.datetime().nullable(),
   hidden: z.boolean(),
   assigned_to: z.string().nullable(),
-  updated_at: z.string().datetime()
+  updated_at: z.iso.datetime()
 });
 
 export const purchaseStateSchema = z.object({
   item_id: z.string().min(1),
   bought: z.boolean(),
-  bought_at: z.string().datetime().nullable(),
+  bought_at: z.iso.datetime().nullable(),
   hidden: z.boolean(),
   notes: z.string().nullable(),
-  updated_at: z.string().datetime()
+  updated_at: z.iso.datetime()
 });
 
 export const tipStateSchema = z.object({
   item_id: z.string().min(1),
   favorite: z.boolean(),
   completed: z.boolean(),
-  updated_at: z.string().datetime()
+  updated_at: z.iso.datetime()
 });
 
 export const noteSchema = z.object({
@@ -189,14 +189,14 @@ export const noteSchema = z.object({
   linked_entity_id: z.string().min(1),
   title: z.string().nullable(),
   body: z.string(),
-  created_at: z.string().datetime(),
-  updated_at: z.string().datetime()
+  created_at: z.iso.datetime(),
+  updated_at: z.iso.datetime()
 });
 
 export const birthPlanAnswerSchema = z.object({
   question_id: z.string().min(1),
   answer: z.string(),
-  updated_at: z.string().datetime()
+  updated_at: z.iso.datetime()
 });
 
 export const userStateSchema = z.object({

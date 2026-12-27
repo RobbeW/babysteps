@@ -481,7 +481,7 @@ function parsePurchases(worksheet: ExcelJS.Worksheet, generatedAt: string, timel
       continue;
     }
 
-    let titleRaw = "";
+    let titleRaw: string;
     let category: string | null = currentCategory;
 
     if (currentPhase.code === "A") {
@@ -584,8 +584,8 @@ function parseTipItemFromRow(options: {
   const nonUrlCells = withoutUrlCells(cells);
   let nextCategory = options.currentCategory;
   let category: string | null = options.currentCategory;
-  let titleRaw = "";
-  let bodyParts: string[] = [];
+  let titleRaw: string;
+  let bodyParts: string[];
   let resourceType: string | null = null;
 
   if (options.group.group_nr === 6) {

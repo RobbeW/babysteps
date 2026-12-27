@@ -2,17 +2,6 @@ import type { TimelineItemView } from "@/db/repositories";
 
 const tipReferencePattern = /\s*\(?\s*zie\s+lijst\s+tips\s+nr\.?\s*(\d+)\s*\)?/i;
 
-const categoryContext: Record<string, string> = {
-  administratie: "Leg vast welk document, attest of loket hiervoor nodig is.",
-  algemeen: "Maak hiervan een concrete volgende actie.",
-  geboortecommunicatie: "Beslis wie dit opvolgt en tegen wanneer het klaar moet zijn.",
-  huis: "Controleer dit thuis en noteer wat aangepast moet worden.",
-  kinderopvang: "Check opvangopties, aanmelddeadlines en back-up mogelijkheden.",
-  medisch: "Plan of bevestig dit met je zorgverlener.",
-  praktisch: "Koppel dit aan een concrete keuze, afspraak of aankoop.",
-  voorbereiding: "Maak dit tastbaar met een lijstje, keuze of afspraak."
-};
-
 const categoryLabels: Record<string, string> = {
   administratie: "Administratie",
   algemeen: "Algemeen",
@@ -46,23 +35,32 @@ export function formatWorkbookSentence(text: string): string {
 }
 
 function cleanTaskTitle(title: string): string {
-  const withoutTipReference = title.replace(tipReferencePattern, "").trim();
+  const withoutTipReference = title.replace(tipReferencePattern, "").trim().replace(/:$/, "");
   return formatWorkbookSentence(withoutTipReference);
 }
 
-function preparationNoteForTask(item: TimelineItemView): string | null {
-  const text = `${item.title} ${item.original_text} ${item.cleaned_text}`.toLocaleLowerCase("nl-BE");
+const preparationTaskIds = new Set([
+  "timeline-13-afspraak-dokter-om-bloed-te-testen",
+  "timeline-65-laten-testen-op-zwangerschapsdiabetes"
+]);
 
-  if (/\bbloed\b|zwangerschapsdiabetes|glucose|suiker/.test(text)) {
+function preparationNoteForTask(item: TimelineItemView): string | null {
+  if (preparationTaskIds.has(item.id)) {
     return "Voorbereiding: vraag bij arts of labo of je nuchter moet zijn. Indien ja: meestal 8-12 uur vooraf niet eten; water mag meestal wel. Volg altijd hun instructies.";
   }
 
   return null;
 }
 
+const topicNames = new Map([
+  ["interessante boeken, apps", "Boeken en apps"],
+  ["kraamhulp -> vroedvrouw", "Kraamhulp en vroedvrouw"],
+  ["gratis baby spullen + kortingen", "Gratis babyspullen en kortingen"]
+]);
+
 export function formatTipGroupTitle(title: string): string {
   const cleaned = title.replace(/\s+/g, " ").trim().toLocaleLowerCase("nl-BE");
-  return cleaned ? `${cleaned.charAt(0).toLocaleUpperCase("nl-BE")}${cleaned.slice(1)}` : title;
+  return topicNames.get(cleaned) ?? formatWorkbookSentence(cleaned);
 }
 
 export function getRelatedTipNumber(text: string): number | null {
@@ -77,10 +75,6 @@ export function getTimelineTaskPresentation(
   const currentWeek = options?.currentWeek ?? null;
   const relatedTipNumber = getRelatedTipNumber(item.title);
   const categoryLabel = categoryLabels[item.category] ?? cleanTaskTitle(item.category);
-  const baseContext = categoryContext[item.category] ?? categoryContext.algemeen;
-  const context = relatedTipNumber
-    ? `${baseContext} De gekoppelde tips geven concrete aandachtspunten.`
-    : baseContext;
   const tipTitle = options?.relatedTipTitle ? formatTipGroupTitle(options.relatedTipTitle) : null;
   const sourceNote = item.info_note ? cleanTaskTitle(item.info_note) : null;
   const preparationNote = preparationNoteForTask(item);
@@ -103,7 +97,6 @@ export function getTimelineTaskPresentation(
   return {
     title: cleanTaskTitle(item.title),
     categoryLabel,
-    context,
     timingLabel,
     tipTitle,
     relatedTipNumber,

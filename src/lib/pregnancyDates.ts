@@ -48,7 +48,10 @@ export function addDays(date: string, days: number): string {
 export function differenceInCalendarDays(startDate: string, endDate: string): number {
   const start = parseIsoDate(startDate);
   const end = parseIsoDate(endDate);
-  return Math.floor((end.getTime() - start.getTime()) / dayInMs);
+  // Compare calendar dates without a local clock change shortening or extending a day.
+  const startDay = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+  const endDay = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+  return (endDay - startDay) / dayInMs;
 }
 
 export function dueDateFromLastMenstrualPeriod(lastMenstrualPeriod: string): string {
@@ -114,14 +117,28 @@ export function calculatePregnancyProgress(options: {
   };
 }
 
+export function formatLocalDate(date: string): string {
+  return new Intl.DateTimeFormat("nl-BE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(parseIsoDate(date));
+}
+
+export function planningWeek(progress: PregnancyProgress | null | undefined): number | null {
+  return progress && !progress.is_before_pregnancy && !progress.is_postpartum ? progress.current_week : null;
+}
+
 export function pregnancyProgressLabel(progress: PregnancyProgress): string {
   if (progress.is_before_pregnancy) {
-    return "Nog voor de berekende start";
+    return "Je planning begint later.";
   }
 
   if (progress.is_postpartum) {
-    return `${progress.current_week} weken + ${progress.days_in_week} dagen`;
+    return `Je uitgerekende datum was ${formatLocalDate(progress.due_date)}.`;
   }
 
-  return `${progress.current_week} weken + ${progress.days_in_week} dagen`;
+  const weeks = progress.current_week === 1 ? "week" : "weken";
+  const days = progress.days_in_week === 1 ? "dag" : "dagen";
+  return `${progress.current_week} ${weeks} en ${progress.days_in_week} ${days}`;
 }

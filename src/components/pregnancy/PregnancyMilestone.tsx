@@ -1,5 +1,5 @@
 import { Baby, Sparkles } from "lucide-react";
-import type { PregnancyProgress } from "@/lib/pregnancyDates";
+import { pregnancyProgressLabel, type PregnancyProgress } from "@/lib/pregnancyDates";
 
 type PregnancyMilestoneProps = {
   progress: PregnancyProgress;
@@ -7,23 +7,21 @@ type PregnancyMilestoneProps = {
 };
 
 export function PregnancyMilestone({ progress, variant = "default" }: PregnancyMilestoneProps) {
-  const trimester = progress.trimester ? `Trimester ${progress.trimester}` : "Jouw planning";
-  const weekLabel = progress.is_postpartum ? "Na de bevalling" : `Week ${progress.current_week}`;
+  const isOutsidePlanning = progress.is_before_pregnancy || progress.is_postpartum;
+  const trimester = progress.trimester ? `Trimester ${progress.trimester}` : "Je planning";
+  const duration = pregnancyProgressLabel(progress);
+  const title = isOutsidePlanning ? "Je planning" : duration;
+  const detail = isOutsidePlanning ? duration : trimester;
 
   return (
-    <section className={`pregnancy-milestone pregnancy-milestone--${variant}`} aria-label={`${weekLabel}, ${trimester}`}>
+    <section className={`pregnancy-milestone pregnancy-milestone--${variant}`} aria-label={title}>
       <div className="pregnancy-milestone__mark" aria-hidden="true">
-        <span className="pregnancy-milestone__halo" />
-        <Baby className="h-7 w-7" strokeWidth={1.8} />
+        {isOutsidePlanning ? <Sparkles className="h-7 w-7" strokeWidth={1.8} /> : <Baby className="h-7 w-7" strokeWidth={1.8} />}
       </div>
       <div className="min-w-0">
-        <p className="pregnancy-milestone__eyebrow">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Jouw moment
-        </p>
-        <p className="pregnancy-milestone__title">{weekLabel}</p>
+        <p className="pregnancy-milestone__title">{title}</p>
         <p className="pregnancy-milestone__detail">
-          {progress.is_postpartum ? "De eerste weken met je baby." : `${trimester} · ${progress.days_in_week} dagen in deze week`}
+          {detail}
         </p>
       </div>
     </section>

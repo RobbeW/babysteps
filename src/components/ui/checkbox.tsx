@@ -10,14 +10,16 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      "peer h-5 w-5 shrink-0 rounded border border-primary shadow transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+      "peer group -my-3 -ml-3 -mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
   >
-    <CheckboxPrimitive.Indicator className="flex animate-[check-pop_180ms_var(--motion-ease)_both] items-center justify-center text-current">
-      <Check className="h-4 w-4" />
-    </CheckboxPrimitive.Indicator>
+    <span className="flex h-5 w-5 items-center justify-center rounded border border-primary text-primary-foreground shadow transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-data-[state=checked]:bg-primary">
+      <CheckboxPrimitive.Indicator className="flex items-center justify-center">
+        <Check className="h-4 w-4" aria-hidden="true" />
+      </CheckboxPrimitive.Indicator>
+    </span>
   </CheckboxPrimitive.Root>
 ));
 Checkbox.displayName = CheckboxPrimitive.Root.displayName;

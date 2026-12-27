@@ -27,12 +27,12 @@ SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
 const sheetVariants = cva("fixed z-50 gap-4 bg-card p-6 shadow-lg", {
   variants: {
     side: {
-      top: "inset-x-0 top-0 border-b data-[state=closed]:animate-[sheet-out-top_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-top_var(--motion-slow)_var(--motion-ease-soft)_both]",
+      top: "inset-x-0 top-0 border-b data-[state=closed]:animate-[sheet-out-top_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-top_var(--motion-overlay)_var(--motion-ease-soft)_both]",
       bottom:
-        "inset-x-0 bottom-0 border-t data-[state=closed]:animate-[sheet-out-bottom_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-bottom_var(--motion-slow)_var(--motion-ease-soft)_both]",
-      left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:animate-[sheet-out-left_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-left_var(--motion-slow)_var(--motion-ease-soft)_both] sm:max-w-sm",
+        "inset-x-0 bottom-0 border-t data-[state=closed]:animate-[sheet-out-bottom_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-bottom_var(--motion-overlay)_var(--motion-ease-soft)_both]",
+      left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:animate-[sheet-out-left_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-left_var(--motion-overlay)_var(--motion-ease-soft)_both] sm:max-w-sm",
       right:
-        "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:animate-[sheet-out-right_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-right_var(--motion-slow)_var(--motion-ease-soft)_both] sm:max-w-sm"
+        "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:animate-[sheet-out-right_var(--motion-fast)_ease-in_both] data-[state=open]:animate-[sheet-in-right_var(--motion-overlay)_var(--motion-ease-soft)_both] sm:max-w-sm"
     }
   },
   defaultVariants: {

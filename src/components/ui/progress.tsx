@@ -13,7 +13,7 @@ const Progress = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
       {...props}
     >
       <div
-        className="h-full w-full flex-1 bg-primary transition-transform duration-500 ease-out"
+        className="h-full w-full flex-1 bg-foreground"
         style={{ transform: `translateX(-${100 - value}%)` }}
       />
     </div>
